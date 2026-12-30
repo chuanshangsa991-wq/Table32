@@ -1,0 +1,2936 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>32個ゲーム｜男爵とエメラルドテーブル</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;600;700;800&display=swap');
+
+:root {
+  color-scheme: dark;
+  --ink: #f6f1e4;
+  --muted: #bac7be;
+  --line: #3e6653;
+  --gold: #dfb865;
+  --gold-bright: #f8e5a8;
+  --bg-page: radial-gradient(ellipse at 50% -14%, #234739 0%, transparent 50%),
+             radial-gradient(ellipse at 92% 72%, #0f2a21 0%, transparent 44%),
+             #07140f;
+}
+
+body.theme-velvet {
+  --bg-page: radial-gradient(ellipse at 50% -14%, #3d1c27 0%, transparent 50%),
+             radial-gradient(ellipse at 92% 72%, #1d0c13 0%, transparent 44%),
+             #0f070a;
+}
+
+body.theme-sapphire {
+  --bg-page: radial-gradient(ellipse at 50% -14%, #1b3656 0%, transparent 50%),
+             radial-gradient(ellipse at 92% 72%, #0c1b2e 0%, transparent 44%),
+             #060f1b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: "Inter", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+  background: var(--bg-page);
+  overflow-x: hidden;
+}
+
+.serif-title {
+  font-family: Georgia, "Times New Roman", "Noto Sans JP", serif;
+}
+
+.salon-card {
+  background: linear-gradient(155deg, rgba(22, 44, 36, 0.96), rgba(9, 23, 18, 0.99));
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48), inset 0 1px rgba(255, 255, 255, 0.06);
+}
+
+body.theme-velvet .salon-card {
+  background: linear-gradient(155deg, rgba(44, 19, 28, 0.96), rgba(20, 8, 13, 0.99));
+  border-color: #6f384a;
+}
+
+body.theme-sapphire .salon-card {
+  background: linear-gradient(155deg, rgba(18, 40, 66, 0.96), rgba(8, 19, 34, 0.99));
+  border-color: #365c87;
+}
+
+.gold-btn {
+  color: #16202a;
+  background: linear-gradient(135deg, var(--gold-bright), #c19742);
+  border: 1px solid #faebb9;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.36), inset 0 1px rgba(255, 255, 255, 0.72);
+  transition: transform 0.14s ease, filter 0.14s ease;
+  cursor: pointer;
+}
+
+.gold-btn:hover:not(:disabled) {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+}
+
+.gold-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.jade-btn {
+  color: var(--ink);
+  background: linear-gradient(135deg, #274338, #172b23);
+  border: 1px solid #4e7562;
+  transition: transform 0.14s ease, filter 0.14s ease;
+  cursor: pointer;
+}
+
+body.theme-velvet .jade-btn {
+  background: linear-gradient(135deg, #43202c, #281119);
+  border-color: #7c4154;
+}
+
+body.theme-sapphire .jade-btn {
+  background: linear-gradient(135deg, #1f3b5c, #12243b);
+  border-color: #3f6896;
+}
+
+.jade-btn:hover:not(:disabled) {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.jade-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.crimson-btn {
+  color: #ffe4e2;
+  background: linear-gradient(135deg, #6b242c, #421218);
+  border: 1px solid #b54c58;
+  transition: transform 0.14s ease, filter 0.14s ease;
+  cursor: pointer;
+}
+
+.crimson-btn:hover:not(:disabled) {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+
+.ivory-plate {
+  background: linear-gradient(155deg, #f6f0e3, #dfd4be);
+  color: #162236;
+  border: 1px solid #ccb67b;
+  border-radius: 14px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28), inset 0 1px #ffffff;
+  position: relative;
+}
+
+.ivory-plate::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(160, 130, 64, 0.42);
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+.pixel-art {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.emerald-felt {
+  position: relative;
+  min-height: 104px;
+  border: 4px solid #9e7437;
+  border-radius: 48% / 36%;
+  background: radial-gradient(ellipse at center, #28785e 0%, #14513f 72%, #0c392f 100%);
+  box-shadow: inset 0 0 0 2px #d5b066, inset 0 6px 16px rgba(4, 22, 17, 0.72), 0 6px 14px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+body.theme-velvet .emerald-felt {
+  border-color: #b58944;
+  background: radial-gradient(ellipse at center, #7b273e 0%, #531728 72%, #330c17 100%);
+  box-shadow: inset 0 0 0 2px #e5be72, inset 0 6px 16px rgba(24, 4, 10, 0.75), 0 6px 14px rgba(0, 0, 0, 0.45);
+}
+
+body.theme-sapphire .emerald-felt {
+  border-color: #c29a4b;
+  background: radial-gradient(ellipse at center, #1f5f8b 0%, #133f5e 72%, #0a273c 100%);
+  box-shadow: inset 0 0 0 2px #e8c47a, inset 0 6px 16px rgba(4, 16, 28, 0.75), 0 6px 14px rgba(0, 0, 0, 0.45);
+}
+
+.emerald-felt::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(213, 176, 102, 0.45);
+  border-radius: 48% / 36%;
+  pointer-events: none;
+}
+
+.emerald-felt.min-two-active {
+  box-shadow: inset 0 0 0 2px #f8cf70, inset 0 0 22px rgba(248, 207, 112, 0.36), 0 6px 16px rgba(0, 0, 0, 0.5);
+}
+
+.block-stack {
+  min-height: 52px;
+  display: flex;
+  align-content: flex-end;
+  align-items: flex-end;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 2px 4px 12px;
+}
+
+.piece-cube {
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  background: linear-gradient(145deg, #f8dd92, #b6792e);
+  border: 1px solid #ffebb8;
+  box-shadow: 0 2px 0 #6e431b, 0 2px 4px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transform: translateY(-30px) scale(0.7);
+}
+
+.block-stack.rival-stack .piece-cube {
+  background: linear-gradient(145deg, #8be8c4, #1c785a);
+  border-color: #cbf9e7;
+  box-shadow: 0 2px 0 #0e4433, 0 2px 4px rgba(0, 0, 0, 0.45);
+}
+
+body.theme-blocks-pastel .piece-cube {
+  background: linear-gradient(145deg, #ffe3a3, #e09f5a);
+  border-color: #fff6de;
+}
+
+body.theme-blocks-pastel .block-stack.rival-stack .piece-cube {
+  background: linear-gradient(145deg, #b8e1ff, #5b9bd5);
+  border-color: #e8f5ff;
+}
+
+.piece-cube.landed {
+  animation: cubeDrop 0.32s cubic-bezier(0.18, 0.78, 0.25, 1.18) forwards;
+}
+
+@keyframes cubeDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-32px) scale(0.68);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(3px) scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.baron-rig {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.baron-cane-stick {
+  position: absolute;
+  left: -5px;
+  top: 10px;
+  width: 4px;
+  height: 36px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #5d361b, #dfb865, #68401f);
+  transform: rotate(22deg);
+  transform-origin: 50% 90%;
+  box-shadow: 1px 2px 3px rgba(0, 0, 0, 0.65);
+}
+
+.baron-cane-stick::before {
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: -4px;
+  width: 9px;
+  height: 7px;
+  border: 2px solid #e6c174;
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+}
+
+.baron-rig.tapping .baron-cane-stick {
+  animation: caneTapAnim 0.56s cubic-bezier(0.3, 0.7, 0.25, 1) 1;
+}
+
+.baron-rig.tapping {
+  animation: baronTapNudge 0.56s ease-out 1;
+}
+
+@keyframes caneTapAnim {
+  0% { transform: rotate(22deg); }
+  34% { transform: rotate(-18deg); }
+  58% { transform: rotate(42deg); }
+  74% { transform: rotate(34deg); }
+  100% { transform: rotate(22deg); }
+}
+
+@keyframes baronTapNudge {
+  0%, 100% { transform: translate(0, 0); }
+  48% { transform: translate(-2px, 2px); }
+  65% { transform: translate(1px, -1px); }
+}
+
+.shopkeeper-counter {
+  position: relative;
+  background: linear-gradient(160deg, rgba(25, 51, 41, 0.96), rgba(10, 26, 20, 0.99));
+  border: 1px solid rgba(223, 184, 101, 0.55);
+  border-radius: 16px;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.08), 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.counter-wood-rail {
+  height: 11px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #633919, #b4783c 25%, #dfab66 50%, #b4783c 75%, #583114);
+  border: 1px solid #f0cf8b;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45), inset 0 1px rgba(255, 245, 210, 0.55);
+}
+
+input[type="range"].emerald-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #1a5d45, #dfb865);
+  border: 1px solid #597e6a;
+  outline: none;
+}
+
+input[type="range"].emerald-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff3ca, #dfb865 65%, #966f25);
+  border: 2px solid #22352c;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+
+input[type="range"].emerald-slider::-moz-range-thumb {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff3ca, #dfb865 65%, #966f25);
+  border: 2px solid #22352c;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+
+@keyframes dotBounce {
+  0%, 80%, 100% { opacity: 0.25; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-2px); }
+}
+
+.think-dot {
+  display: inline-block;
+  animation: dotBounce 1.1s infinite;
+}
+.think-dot:nth-child(2) { animation-delay: 0.2s; }
+.think-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+</head>
+<body class="selection:bg-amber-300 selection:text-slate-900">
+
+<!-- Notification Toast Area -->
+<div id="toastArea" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-xs pointer-events-none" aria-live="polite"></div>
+
+<!-- Initial Baron Guide Modal (Shown automatically on startup & via 遊び方 button) -->
+<div id="guideModal" class="fixed inset-0 z-40 flex items-center justify-center bg-black/80 p-4" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+  <div class="salon-card w-full max-w-md p-5 sm:p-6">
+    <div class="flex items-center justify-between text-xs font-bold tracking-widest text-amber-300">
+      <span>男爵ガイド｜HOW TO PLAY</span>
+      <span id="guideStepNum">STEP 1 / 5</span>
+    </div>
+    <h2 id="guideTitle" class="serif-title text-xl sm:text-2xl font-bold text-amber-100 mt-1">32個ゲームへようこそ</h2>
+
+    <div class="mt-3 flex items-center gap-3 rounded-xl bg-black/35 border border-amber-400/35 p-3">
+      <canvas id="guidePortraitCanvas" width="16" height="16" class="pixel-art w-14 h-14 rounded-lg border border-amber-400/70 bg-emerald-950 shrink-0" aria-hidden="true"></canvas>
+      <div class="min-w-0">
+        <div id="guideHeading" class="text-sm font-bold text-amber-300"></div>
+        <p id="guideBody" class="text-xs sm:text-sm text-stone-100 leading-relaxed mt-0.5"></p>
+      </div>
+    </div>
+
+    <div id="guideDots" class="flex justify-center gap-1.5 mt-4" aria-hidden="true"></div>
+
+    <div class="mt-5 flex items-center justify-between gap-2">
+      <button type="button" id="guidePrevBtn" class="jade-btn rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-bold">前へ</button>
+      <div class="flex gap-2">
+        <button type="button" id="guideCloseBtn" class="jade-btn rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-bold">スキップ</button>
+        <button type="button" id="guideNextBtn" class="gold-btn rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold">次へ</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Two-Step Data Reset Confirmation Modal -->
+<div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+  <div class="salon-card w-full max-w-md p-5 sm:p-6 space-y-3 border-rose-400/60">
+    <div class="text-xs font-extrabold tracking-widest text-rose-300">DATA RESET CONFIRMATION</div>
+    <h2 id="resetModalTitle" class="serif-title text-xl font-bold text-rose-100">すべてのセーブデータを初期化しますか？</h2>
+    <p class="text-xs sm:text-sm text-stone-200 leading-relaxed">
+      戦績・エメラルドチップ・高難度実績・全50個のミッション進捗・5章アドベンチャー進行度・解放アイテムが初期状態に戻ります。この操作は元に戻せません。
+    </p>
+    <div id="resetStepBanner" class="rounded-xl bg-rose-950/70 border border-rose-400/40 px-3 py-2 text-xs text-rose-200 font-semibold">
+      第1確認：本当に初期化する場合は「最終確認へ進む」を押してください。
+    </div>
+    <div class="flex flex-wrap justify-end gap-2 pt-2">
+      <button type="button" id="resetCancelBtn" class="jade-btn rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold">キャンセル</button>
+      <button type="button" id="resetConfirmBtn" class="crimson-btn rounded-xl px-4 py-2.5 text-xs sm:text-sm font-extrabold">最終確認へ進む</button>
+    </div>
+  </div>
+</div>
+
+<!-- Sub Modal: Adventure / Missions (50) / Puzzles / Achievements / Chip Counter / Daily -->
+<div id="subModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/80 p-3 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="subTitle">
+  <div class="salon-card w-full max-w-2xl max-h-[88vh] flex flex-col p-4 sm:p-6">
+    <div class="flex items-center justify-between gap-2 pb-3 border-b border-amber-400/25">
+      <div>
+        <h2 id="subTitle" class="serif-title text-lg sm:text-xl font-bold text-amber-200"></h2>
+        <p id="subDesc" class="text-xs text-stone-300 mt-0.5"></p>
+      </div>
+      <button type="button" id="subCloseBtn" class="jade-btn rounded-xl px-3 py-2 text-xs font-bold shrink-0">閉じる</button>
+    </div>
+    <div id="subBody" class="mt-3 overflow-y-auto pr-1 space-y-2.5 text-sm"></div>
+  </div>
+</div>
+
+<div class="mx-auto max-w-4xl px-3 py-2.5 sm:px-5 sm:py-3.5">
+  <!-- Compact Top Header -->
+  <header class="salon-card px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+    <div class="min-w-0">
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="text-[10px] font-extrabold tracking-[0.22em] text-amber-300 uppercase">THE EMERALD TABLE</span>
+        <span id="titleBadge" class="rounded-full bg-amber-400/15 border border-amber-400/50 px-2.5 py-0.5 text-[11px] font-bold text-amber-200">称号：テーブルの挑戦者</span>
+      </div>
+      <h1 class="serif-title text-lg sm:text-2xl font-bold text-amber-50 leading-tight">32個ゲーム｜男爵とエメラルドテーブル</h1>
+    </div>
+
+    <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+      <div class="rounded-xl bg-black/35 border border-amber-400/40 px-2.5 py-1 text-right" title="獲得したエメラルドチップ（敗北時に減少・0未満にはなりません）">
+        <div class="text-[10px] text-amber-200/80 leading-none">エメラルドチップ</div>
+        <div id="chipCount" class="text-sm font-extrabold text-amber-300 tabular-nums mt-0.5">20 💎</div>
+      </div>
+      <button type="button" id="guideAliasBtn" class="jade-btn rounded-xl px-2.5 py-2 text-xs font-bold">遊び方</button>
+      <button type="button" id="sfxToggleBtn" class="jade-btn rounded-xl px-2.5 py-2 text-xs font-bold" aria-pressed="true">🔊 効果音 ON</button>
+      <button type="button" id="bgmToggleBtn" class="jade-btn rounded-xl px-2.5 py-2 text-xs font-bold" aria-pressed="true">🎷 BGM ON</button>
+      <button type="button" id="headerResetBtn" class="crimson-btn rounded-xl px-2.5 py-2 text-xs font-bold">🔄 リセット</button>
+    </div>
+  </header>
+
+  <!-- Setup & Mode Selection Panel -->
+  <section id="setupPanel" class="salon-card mt-2.5 p-4 sm:p-5 space-y-3">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <h2 class="text-sm sm:text-base font-extrabold text-amber-200">対戦・アドベンチャーメニュー</h2>
+        <p id="statsSummaryLine" class="text-xs text-stone-300">実績 0/12（0%）｜ミッション 0/50｜旅路 0/5章｜通算 0勝 0敗 0分</p>
+      </div>
+      <div class="flex flex-wrap gap-1.5">
+        <button type="button" id="adventureBtn" class="gold-btn rounded-xl px-2.5 py-1.5 text-xs font-extrabold">🗺️ アドベンチャー</button>
+        <button type="button" id="dailyBtn" class="jade-btn rounded-xl px-2.5 py-1.5 text-xs font-bold">📅 デイリー挑戦</button>
+        <button type="button" id="puzzleBtn" class="jade-btn rounded-xl px-2.5 py-1.5 text-xs font-bold">🧩 詰め32個パズル</button>
+        <button type="button" id="missionBtn" class="jade-btn rounded-xl px-2.5 py-1.5 text-xs font-bold">📜 ミッション(50)</button>
+        <button type="button" id="achBtn" class="jade-btn rounded-xl px-2.5 py-1.5 text-xs font-bold">🏆 実績・称号</button>
+        <button type="button" id="shopBtn" class="jade-btn rounded-xl px-2.5 py-1.5 text-xs font-bold">🏪 チップ交換所</button>
+        <button type="button" id="setupResetBtn" class="crimson-btn rounded-xl px-2.5 py-1.5 text-xs font-bold">🔄 データ初期化</button>
+      </div>
+    </div>
+
+    <!-- Mode Selection -->
+    <div>
+      <div class="text-xs font-bold text-amber-200/90 mb-1.5">1. モードを選択</div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <button type="button" data-mode="cpu" class="mode-choice gold-btn rounded-xl p-2.5 text-left">
+          <div class="text-xs sm:text-sm font-extrabold">男爵と対戦</div>
+          <div class="text-[11px] opacity-85 mt-0.5">4人の男爵から選んで勝負</div>
+        </button>
+        <button type="button" data-mode="human" class="mode-choice jade-btn rounded-xl p-2.5 text-left">
+          <div class="text-xs sm:text-sm font-extrabold">2人対戦</div>
+          <div class="text-[11px] text-stone-300 mt-0.5">画面を隠して交代入力</div>
+        </button>
+        <button type="button" data-mode="survival" class="mode-choice jade-btn rounded-xl p-2.5 text-left">
+          <div class="text-xs sm:text-sm font-extrabold">サバイバル連戦</div>
+          <div class="text-[11px] text-stone-300 mt-0.5">勝ち抜きで強敵が登場</div>
+        </button>
+        <button type="button" data-mode="boss" class="mode-choice jade-btn rounded-xl p-2.5 text-left">
+          <div class="text-xs sm:text-sm font-extrabold">ボスラッシュ</div>
+          <div class="text-[11px] text-stone-300 mt-0.5">4人の男爵と連続対戦</div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Four Baron Rivals Selector -->
+    <div id="rivalSelectBlock">
+      <div class="text-xs font-bold text-amber-200/90 mb-1.5">2. 対戦する男爵を選択</div>
+      <div id="rivalCardsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+    </div>
+
+    <!-- Difficulty & Rule Preset Row -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div id="diffSelectBlock">
+        <div class="text-xs font-bold text-amber-200/90 mb-1.5">3. 難易度を選択</div>
+        <div class="grid grid-cols-3 gap-1.5">
+          <button type="button" data-diff="easy" class="diff-choice jade-btn rounded-xl py-2 px-2 text-xs font-bold">初級</button>
+          <button type="button" data-diff="normal" class="diff-choice gold-btn rounded-xl py-2 px-2 text-xs font-bold">中級</button>
+          <button type="button" data-diff="hard" class="diff-choice jade-btn rounded-xl py-2 px-2 text-xs font-bold">上級</button>
+        </div>
+        <div id="diffDescText" class="text-[11px] text-stone-300 mt-1">中級：最低提出数を中心に、時折大きめの数も選びます。</div>
+      </div>
+
+      <div>
+        <div class="text-xs font-bold text-amber-200/90 mb-1.5">ルールプリセット</div>
+        <select id="rulePresetSelect" class="w-full rounded-xl bg-black/40 border border-amber-400/35 px-3 py-2 text-xs sm:text-sm text-amber-50 font-semibold focus:outline-none focus:border-amber-300">
+          <option value="standard" selected>標準ルール（各自16個・合計32個・捨て山20以上で最低2個）</option>
+          <option value="speed">スピード戦（各自12個・捨て山15以上で最低2個）</option>
+          <option value="long">ロング戦（各自24個・捨て山20以上で最低2個）</option>
+          <option value="practice">練習モード（戦績・チップ変動なし・各自16個）</option>
+        </select>
+        <div id="rulePresetNote" class="text-[11px] text-stone-300 mt-1">基本ルールは各自16個（合計32個）所持・捨て山0個・ターン1からスタートします。</div>
+      </div>
+    </div>
+
+    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 pt-1">
+      <div id="setupBannerNote" class="text-xs text-amber-100/90 bg-black/30 border border-amber-400/25 rounded-xl px-3 py-2 flex-1">
+        エメラルドチップは勝利・達成で増え、敗北すると減少します（0未満にはなりません）。
+      </div>
+      <button type="button" id="startMatchBtn" class="gold-btn rounded-xl px-6 py-3 text-sm font-extrabold shrink-0">この設定で開始</button>
+    </div>
+  </section>
+
+  <!-- Compact 1-Screen Active Game Workspace -->
+  <section id="gameWorkspace" class="hidden mt-2 space-y-2">
+    <div class="salon-card p-2.5 sm:p-3">
+      <div class="grid grid-cols-3 sm:grid-cols-5 gap-1.5 sm:gap-2 items-center">
+        <div class="rounded-xl bg-black/35 border border-amber-400/30 px-2 py-1 text-center">
+          <div class="text-[10px] text-stone-300">ターン</div>
+          <div id="statTurn" class="serif-title text-lg sm:text-xl font-bold text-amber-300 tabular-nums">1</div>
+        </div>
+        <div class="rounded-xl bg-black/35 border border-amber-400/30 px-2 py-1 text-center">
+          <div class="text-[10px] text-stone-300">捨て山</div>
+          <div id="statPile" class="serif-title text-lg sm:text-xl font-bold text-amber-300 tabular-nums">0</div>
+        </div>
+        <div id="statMinBox" class="rounded-xl bg-black/35 border border-amber-400/30 px-2 py-1 text-center">
+          <div class="text-[10px] text-stone-300">最低提出数</div>
+          <div id="statMin" class="serif-title text-lg sm:text-xl font-bold text-amber-200 tabular-nums">1</div>
+        </div>
+        <div class="ivory-plate px-2.5 py-1 text-center">
+          <div class="text-[10px] font-bold text-slate-600">あなた（A）</div>
+          <div id="statStockA" class="serif-title text-xl sm:text-2xl font-extrabold text-slate-900 tabular-nums leading-tight">16</div>
+        </div>
+        <div class="ivory-plate col-span-2 sm:col-span-1 px-2.5 py-1 text-center">
+          <div id="statOppTitle" class="text-[10px] font-bold text-slate-600">珈琲男爵</div>
+          <div id="statStockB" class="serif-title text-xl sm:text-2xl font-extrabold text-slate-900 tabular-nums leading-tight">16</div>
+        </div>
+      </div>
+
+      <!-- Single Baron Portrait, Role/Emotion Label, Cane Animation & Dialogue Block -->
+      <div id="baronStatusStrip" class="mt-2 flex items-center gap-2.5 rounded-xl bg-black/30 border border-amber-400/25 px-3 py-1.5">
+        <div id="baronCaneRig" class="baron-rig shrink-0">
+          <span class="baron-cane-stick" aria-hidden="true"></span>
+          <canvas id="activeBaronCanvas" width="16" height="16" class="pixel-art w-12 h-12 rounded-lg border-2 border-amber-300/80 bg-emerald-950" aria-label="男爵のドット絵肖像"></canvas>
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span id="baronEmotionLabel" class="text-xs font-extrabold text-amber-300">珈琲男爵・余裕</span>
+            <span id="modePill" class="text-[10px] font-bold text-amber-100 bg-black/40 border border-amber-400/30 px-2 py-0.5 rounded-full">男爵と対戦</span>
+          </div>
+          <p id="baronQuoteText" class="text-xs sm:text-sm text-stone-100 leading-snug mt-0.5">「ふふ、珈琲の香りとともに各自16個（計32個）の駆け引きを楽しもうか。」</p>
+          <p id="puzzleAssistLine" class="hidden text-[11px] text-emerald-200/95 leading-snug mt-0.5"></p>
+        </div>
+      </div>
+
+      <div id="emeraldTableScene" class="mt-2 emerald-felt px-3 py-1.5">
+        <div class="flex items-center justify-between text-[10px] tracking-widest text-amber-200/85 px-1">
+          <span>PLAYER A</span>
+          <span>EMERALD TABLE</span>
+          <span id="tableOppName">珈琲男爵</span>
+        </div>
+        <div class="grid grid-cols-2 gap-3 mt-0.5">
+          <div id="tableStackA" class="block-stack" aria-label="あなたの提出ブロック"></div>
+          <div id="tableStackB" class="block-stack rival-stack" aria-label="男爵の提出ブロック"></div>
+        </div>
+        <div id="tableStatusLine" class="text-center text-[11px] font-semibold text-amber-100/95">提出する個数を選び、テーブルへ出しましょう。</div>
+      </div>
+    </div>
+
+    <!-- Phase 1: Choice Input -->
+    <div id="phaseChoice" class="salon-card p-3 sm:p-4">
+      <div class="flex items-center justify-between gap-2">
+        <h2 id="choiceTitle" class="text-sm font-extrabold text-amber-200">あなたの提出数</h2>
+        <span id="choiceRangeLabel" class="text-xs text-stone-300">最低 1個 〜 最大 16個</span>
+      </div>
+
+      <div class="mt-2 flex items-center gap-2.5">
+        <button type="button" id="minusPieceBtn" class="jade-btn rounded-xl w-9 h-9 text-base font-extrabold shrink-0" aria-label="1個減らす">－</button>
+        <input type="range" id="pieceSlider" class="emerald-slider flex-1" min="1" max="16" value="1" aria-label="提出する個数">
+        <button type="button" id="plusPieceBtn" class="jade-btn rounded-xl w-9 h-9 text-base font-extrabold shrink-0" aria-label="1個増やす">＋</button>
+        <div class="w-16 text-center rounded-xl bg-black/40 border border-amber-400/45 py-1 shrink-0">
+          <span id="pieceValueOut" class="serif-title text-xl font-extrabold text-amber-300 tabular-nums">1</span>
+          <span class="text-[10px] text-stone-300">個</span>
+        </div>
+      </div>
+
+      <div class="mt-2 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex gap-1.5">
+          <button type="button" id="pickMinBtn" class="jade-btn rounded-lg px-2.5 py-1 text-xs font-bold">最小数</button>
+          <button type="button" id="pickHalfBtn" class="jade-btn rounded-lg px-2.5 py-1 text-xs font-bold">半分</button>
+          <button type="button" id="pickMaxBtn" class="jade-btn rounded-lg px-2.5 py-1 text-xs font-bold">最大数</button>
+        </div>
+        <span class="text-[11px] text-stone-300">←/→：±1　1〜9/0：選択　Enter：確定</span>
+      </div>
+
+      <button type="button" id="confirmSubmitBtn" class="gold-btn mt-2.5 w-full rounded-xl py-2.5 text-sm font-extrabold">この個数で提出する</button>
+    </div>
+
+    <!-- Phase 2: Pass Device -->
+    <div id="phasePass" class="hidden salon-card p-4 text-center space-y-2.5">
+      <div class="text-[10px] font-bold tracking-widest text-amber-300">PRIVACY PASS</div>
+      <h2 id="passTitleText" class="serif-title text-lg font-bold text-amber-100">画面を隠してプレイヤーBに交代してください</h2>
+      <p class="text-xs text-stone-300">提出数は伏せられています。準備ができたら次へ進んでください。</p>
+      <button type="button" id="passContinueBtn" class="gold-btn rounded-xl px-5 py-2.5 text-sm font-extrabold">Bの提出を選ぶ（Enter）</button>
+    </div>
+
+    <!-- Phase 3: Baron Thinking -->
+    <div id="phaseThinking" class="hidden salon-card p-4 text-center space-y-2">
+      <div class="text-sm font-extrabold text-amber-300">
+        男爵が思考中<span class="think-dot">.</span><span class="think-dot">.</span><span class="think-dot">.</span>
+      </div>
+      <p class="text-xs text-stone-300">エメラルドの盤面と残りのブロック数を読み解いています。</p>
+      <button type="button" id="skipThinkBtn" class="jade-btn rounded-lg px-3 py-1.5 text-xs font-bold">スキップして公開</button>
+    </div>
+
+    <!-- Phase 4: Reveal -->
+    <div id="phaseReveal" class="hidden salon-card p-3.5 space-y-2.5">
+      <div class="text-center">
+        <h2 class="serif-title text-base sm:text-lg font-bold text-amber-200">両者の提出が公開されました</h2>
+        <p id="revealCompareText" class="text-xs text-stone-300"></p>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <div class="rounded-xl bg-black/35 border border-amber-400/30 p-2.5 text-center">
+          <div class="text-xs text-stone-300">あなた（A）</div>
+          <div id="revealSubA" class="serif-title text-2xl font-extrabold text-amber-300 tabular-nums">0個</div>
+        </div>
+        <div class="rounded-xl bg-black/35 border border-amber-400/30 p-2.5 text-center">
+          <div id="revealSubBName" class="text-xs text-stone-300">男爵（B）</div>
+          <div id="revealSubB" class="serif-title text-2xl font-extrabold text-emerald-300 tabular-nums">0個</div>
+        </div>
+      </div>
+      <button type="button" id="processTurnBtn" class="gold-btn w-full rounded-xl py-2.5 text-sm font-extrabold">ターンを処理する（Enter）</button>
+    </div>
+
+    <!-- Phase 5: Match End -->
+    <div id="phaseEnd" class="hidden salon-card p-4 space-y-3">
+      <div id="endResultBox" class="rounded-2xl p-3.5 text-center border">
+        <div id="endHeadline" class="serif-title text-xl sm:text-2xl font-extrabold"></div>
+        <p id="endDetailText" class="text-xs sm:text-sm mt-1"></p>
+        <div id="endBonusBadge" class="mt-2 inline-block rounded-full bg-black/35 px-3 py-0.5 text-xs font-bold text-amber-200"></div>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" id="rematchBtn" class="gold-btn flex-1 rounded-xl py-2.5 px-4 text-sm font-extrabold">もう一度遊ぶ</button>
+        <button type="button" id="copySummaryBtn" class="jade-btn rounded-xl py-2.5 px-3.5 text-xs font-bold">📋 結果をコピー</button>
+        <button type="button" id="returnSetupBtn" class="jade-btn rounded-xl py-2.5 px-3.5 text-xs font-bold">メニューへ</button>
+      </div>
+    </div>
+
+    <!-- Compact History Box -->
+    <div class="salon-card p-3">
+      <div class="flex items-center justify-between gap-2 mb-1.5">
+        <h2 class="text-xs font-extrabold text-amber-200">ターン履歴</h2>
+        <span id="historyBadge" class="text-[11px] text-stone-400">0ターン</span>
+      </div>
+      <div id="historyBox" class="max-h-28 overflow-y-auto space-y-1 pr-1 text-xs">
+        <p class="text-stone-400">まだ履歴はありません。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Concise Rules Reference -->
+  <section class="salon-card mt-2.5 p-3.5">
+    <h2 class="text-xs font-extrabold tracking-wider text-amber-300 uppercase">GAME RULES（Ver.1.2・各自16個スタート）</h2>
+    <p class="text-xs text-stone-300 leading-relaxed mt-1">
+      基本ルールは各自16個所持（合計32個）・捨て山0個・ターン1からスタートします。捨て山が0〜19個なら最低1個、20個以上なら最低2個を提出します。提出数が多い側は自分の提出分を捨て山に加え、相手の提出数と同じ個数を受け取り、少ない側は自分の提出分だけ減ります。同数なら両者の提出分を捨て山に加えます。処理後、所持数が0個または最低提出数を下回ったら敗北（同時なら引き分け）です。
+    </p>
+  </section>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  const STORAGE_KEY = "baron32_emerald_complete_v1";
+
+  const RIVALS = [
+    {
+      id: "coffee_baron",
+      name: "珈琲男爵",
+      roleTag: "喫茶の紳士・男爵",
+      baseDiff: "easy",
+      palette: { hair: "#3c2212", coat: "#572f17", trim: "#e5be6b", skin: "#f3c7a1", accent: "#d96b27", hat: "#2c180d" },
+      lines: {
+        idle: "「ふふ、珈琲の香りとともに各自16個（計32個）の駆け引きを楽しもうか。」",
+        think: "「うむ……豆を挽くようにじっくりと次の一手を読むよ。」",
+        happy: "「やれやれ、この男爵の読みが冴えわたったようだね。」",
+        angry: "「むっ、なかなか見切るね。そう簡単には渡さんぞ。」",
+        sad: "「……お見事。君の算段にこの男爵も脱帽だ。」",
+        draw: "「互角の引き分けか。香り高い一局だったね。」"
+      }
+    },
+    {
+      id: "noble_lady",
+      name: "貴族夫人男爵",
+      roleTag: "扇の貴婦人・男爵",
+      baseDiff: "normal",
+      palette: { hair: "#5c2539", coat: "#1b5e47", trim: "#f6df9e", skin: "#f7d1b5", accent: "#e56b8b", hat: "#144232" },
+      lines: {
+        idle: "「あら、エメラルドの卓で私と渡り合おうというの？ 素敵だわ。」",
+        think: "「ふふ、あなたのその迷い……扇の陰からよく見えているのよ。」",
+        happy: "「うれしいわ。美しい流れでブロックを頂戴いたしますね。」",
+        angry: "「まあ、そう来るとは。少し本気を出さなくてはいけないかしら。」",
+        sad: "「悔しいけれど、見事な勝負だったわ。拍手を送りましょう。」",
+        draw: "「同じ数で並ぶなんて、まるで息が合っていたみたいね。」"
+      }
+    },
+    {
+      id: "tycoon_baron",
+      name: "大富豪男爵",
+      roleTag: "黄金の富豪・男爵",
+      baseDiff: "normal",
+      palette: { hair: "#242e3d", coat: "#1c334a", trim: "#ffd166", skin: "#eab994", accent: "#f4b41a", hat: "#121a26" },
+      lines: {
+        idle: "「金と数字は裏切らない。さあ、どの数を投資するつもりだ？」",
+        think: "「期待値とリスクの計算中さ。守るか、一気に奪いに行くか……」",
+        happy: "「いいリターンだ！ 盤面の主導権はいただきさ。」",
+        angry: "「チッ、その数で来るか。だが計算はまだ終わっていない！」",
+        sad: "「まいったね、大きな読み違いだ。今日のところは君の勝ちだ。」",
+        draw: "「痛み分けか。大勝負の世界にもよくある展開さ。」"
+      }
+    },
+    {
+      id: "sage_baron",
+      name: "賢者男爵",
+      roleTag: "書物の賢者・男爵",
+      baseDiff: "hard",
+      palette: { hair: "#dce2e6", coat: "#2c3e50", trim: "#8be8c4", skin: "#e8c3a5", accent: "#52b788", hat: "#1f2d3a" },
+      lines: {
+        idle: "「32個のブロックと最低提出数の理……各自16個の均衡を静かに見極めよう。」",
+        think: "「相手の取り得るすべての手と、その先の盤面を辿っている……」",
+        happy: "「理にかなった一着。均衡は少しずつ傾きつつある。」",
+        angry: "「ほほう、その手は想定の外縁だ。興味深い……」",
+        sad: "「見事なり。この老いぼれ男爵の読みを超えるとはな。」",
+        draw: "「両者ともに退かぬ均衡。これもまた一つの真理よ。」"
+      }
+    }
+  ];
+
+  const ADVENTURE_CHAPTERS = [
+    {
+      chapter: 1,
+      place: "朝霧の焙煎サロン",
+      title: "第1章：湯気と初手の読み合い",
+      rivalId: "coffee_baron",
+      diff: "easy",
+      initStock: 16,
+      threshold: 20,
+      startPile: 0,
+      rewardChips: 20,
+      story: "旅の始まりはエメラルド街道の入口にあるサロン。珈琲男爵がカップを置き、各自16個の卓を指し示す。",
+      briefing: "基本の各自16個ルールを確かめながら、最初の1勝を掴み取ろう。"
+    },
+    {
+      chapter: 2,
+      place: "舞踏会の回廊",
+      title: "第2章：扇の奥の駆け引き",
+      rivalId: "noble_lady",
+      diff: "normal",
+      initStock: 16,
+      threshold: 20,
+      startPile: 6,
+      rewardChips: 25,
+      story: "回廊を抜けると貴族夫人男爵が扇を揺らしている。すでに6個のブロックが捨て山に積まれ、空気は少し張り詰めている。",
+      briefing: "各自16個から始まる中盤の捨て山管理を意識し、相手のペースに飲み込まれないようにしよう。"
+    },
+    {
+      chapter: 3,
+      place: "黄金金庫の応接間",
+      title: "第3章：捨て山15の緊張",
+      rivalId: "tycoon_baron",
+      diff: "normal",
+      initStock: 16,
+      threshold: 20,
+      startPile: 15,
+      rewardChips: 30,
+      story: "大富豪男爵の金庫室。捨て山は15個に達し、最低提出数が2へ跳ね上がる境界線がすぐそこまで迫っている。",
+      briefing: "捨て山20個到達で最低提出数が2になる点に注意しながら攻め時を見極めよう。"
+    },
+    {
+      chapter: 4,
+      place: "星辰の書庫",
+      title: "第4章：最低数2の試練",
+      rivalId: "sage_baron",
+      diff: "hard",
+      initStock: 16,
+      threshold: 20,
+      startPile: 20,
+      rewardChips: 35,
+      story: "賢者男爵が待つ書庫では、最初から捨て山が20個。すべてのターンで最低2個の提出が求められる知略の舞台だ。",
+      briefing: "最低提出数2の環境で、所持数0や最低数未満にならないよう慎重に立ち回ろう。"
+    },
+    {
+      chapter: 5,
+      place: "エメラルドの大広間",
+      title: "第5章：四男爵の総決算",
+      rivalId: "sage_baron",
+      diff: "hard",
+      initStock: 16,
+      threshold: 20,
+      startPile: 12,
+      rewardChips: 50,
+      story: "旅の終着点である大広間。カウンターの店主も固唾を呑む中、賢者男爵が最後の大一番へとステッキを掲げる。",
+      briefing: "集大成の勝負！ 各自16個の読み合いを制してエメラルドの旅路を締めくくろう。"
+    }
+  ];
+
+  function drawChubbyShopkeeperCanvas(canvas, mood) {
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    ctx.imageSmoothingEnabled = false;
+    ctx.clearRect(0, 0, 16, 16);
+
+    const px = (x, y, w, h, color) => {
+      ctx.fillStyle = color;
+      ctx.fillRect(x, y, w, h);
+    };
+
+    px(0, 0, 16, 16, "#0d241b");
+    px(1, 1, 14, 11, "#16382b");
+
+    px(3, 8, 10, 4, "#f5cba7");
+    px(4, 9, 8, 3, "#1d6b4f");
+    px(7, 9, 2, 3, "#f7e7b4");
+    px(7, 10, 2, 1, "#d96b27");
+
+    px(5, 2, 6, 6, "#f5cba7");
+    px(4, 4, 8, 3, "#f5cba7");
+    px(5, 2, 2, 1, "#5c3a21");
+    px(9, 2, 2, 1, "#5c3a21");
+    px(4, 4, 1, 2, "#5c3a21");
+    px(11, 4, 1, 2, "#5c3a21");
+
+    px(4, 6, 1, 1, "#e88d72");
+    px(11, 6, 1, 1, "#e88d72");
+
+    if (mood === "happy") {
+      px(6, 5, 1, 1, "#18222f");
+      px(9, 5, 1, 1, "#18222f");
+      px(7, 7, 2, 1, "#9e2a2b");
+    } else if (mood === "sorry") {
+      px(6, 5, 1, 1, "#18222f");
+      px(9, 5, 1, 1, "#18222f");
+      px(7, 7, 2, 1, "#6d4c41");
+    } else {
+      px(6, 4, 1, 1, "#18222f");
+      px(9, 4, 1, 1, "#18222f");
+      px(7, 6, 2, 1, "#9e2a2b");
+    }
+
+    px(0, 12, 16, 4, "#6a3e1b");
+    px(0, 12, 16, 1, "#c88d4b");
+    px(1, 11, 2, 1, "#48e5b0");
+    px(13, 11, 2, 1, "#ffd166");
+  }
+
+  function drawCoarseBaronPortrait(canvas, rival, emotion) {
+    if (!canvas || !rival) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    ctx.imageSmoothingEnabled = false;
+    ctx.clearRect(0, 0, 16, 16);
+
+    const p = rival.palette;
+    const px = (x, y, w, h, color) => {
+      ctx.fillStyle = color;
+      ctx.fillRect(x, y, w, h);
+    };
+
+    px(0, 0, 16, 16, "#0b221a");
+    px(1, 1, 14, 14, "#123227");
+    px(2, 11, 12, 5, p.coat);
+    px(6, 11, 4, 5, p.trim);
+    px(7, 12, 2, 3, p.accent);
+    px(5, 5, 6, 6, p.skin);
+
+    if (rival.id === "coffee_baron") {
+      px(4, 1, 8, 2, p.hat);
+      px(5, 0, 6, 2, p.hat);
+      px(5, 2, 6, 1, p.trim);
+      px(5, 5, 6, 1, p.hair);
+      px(6, 9, 4, 1, p.hair);
+      px(7, 12, 2, 2, p.accent);
+    } else if (rival.id === "noble_lady") {
+      px(4, 1, 8, 3, p.hair);
+      px(4, 6, 1, 4, p.hair);
+      px(11, 6, 1, 4, p.hair);
+      px(6, 4, 4, 1, p.trim);
+      px(12, 10, 2, 3, p.accent);
+    } else if (rival.id === "tycoon_baron") {
+      px(4, 1, 8, 2, p.hat);
+      px(5, 0, 6, 2, p.hat);
+      px(5, 2, 6, 1, p.trim);
+      px(4, 4, 8, 2, p.hair);
+      px(10, 13, 2, 2, p.accent);
+    } else {
+      px(3, 1, 10, 4, p.coat);
+      px(4, 5, 8, 2, p.hair);
+      px(5, 9, 6, 4, p.hair);
+      px(6, 13, 4, 2, p.hair);
+      px(2, 12, 2, 2, p.trim);
+    }
+
+    const browColor = rival.id === "sage_baron" ? p.hair : "#1b1410";
+    if (emotion === "angry") {
+      px(6, 6, 1, 1, browColor);
+      px(9, 6, 1, 1, browColor);
+      px(6, 7, 1, 1, "#ff6b6b");
+      px(9, 7, 1, 1, "#ff6b6b");
+    } else if (emotion === "sad") {
+      px(6, 6, 1, 1, browColor);
+      px(9, 6, 1, 1, browColor);
+      px(6, 8, 1, 1, "#18222f");
+      px(9, 8, 1, 1, "#18222f");
+    } else if (emotion === "happy") {
+      px(6, 7, 1, 1, "#18222f");
+      px(9, 7, 1, 1, "#18222f");
+    } else if (emotion === "surprised" || emotion === "draw") {
+      px(6, 6, 1, 2, "#ffffff");
+      px(9, 6, 1, 2, "#ffffff");
+      px(6, 7, 1, 1, "#18222f");
+      px(9, 7, 1, 1, "#18222f");
+    } else {
+      px(6, 6, 1, 1, browColor);
+      px(9, 6, 1, 1, browColor);
+      px(6, 7, 1, 1, "#18222f");
+      px(9, 7, 1, 1, "#18222f");
+    }
+
+    if (emotion === "happy") {
+      px(7, 9, 2, 1, "#9e2a2b");
+    } else if (emotion === "angry") {
+      px(7, 10, 2, 1, "#9e2a2b");
+    } else if (emotion === "sad") {
+      px(7, 10, 2, 1, "#5c6b73");
+    } else if (emotion === "surprised" || emotion === "draw") {
+      px(7, 9, 2, 2, "#9e2a2b");
+    } else {
+      px(7, 9, 2, 1, "#7f4f24");
+    }
+  }
+
+  const ACHIEVEMENTS = [
+    { id: "ach_hard_5", title: "上級常勝の算段", desc: "難易度「上級」で通算5勝を達成する。", reward: 30, hint: "上級で5勝する", check: (s) => s.hardWins >= 5 },
+    { id: "ach_streak_5", title: "五連勝の黄金期", desc: "5連勝を達成する。", reward: 35, hint: "5連勝を達成する", check: (s) => s.bestStreak >= 5 },
+    { id: "ach_no_loss_3", title: "鉄壁の無傷勝利", desc: "一度もブロックを奪われずに3回勝利する。", reward: 35, hint: "無傷勝利を3回達成する", check: (s) => s.noLossWins >= 3 },
+    { id: "ach_comeback_2", title: "極限からの生還", desc: "残り所持数1個以下になった試合から2回逆転勝利する。", reward: 40, hint: "所持数1個以下からの勝利を2回達成", check: (s) => s.critComebackWins >= 2 },
+    { id: "ach_pile_28", title: "捨て山28個の嵐", desc: "1試合で捨て山を28個以上に到達させる。", reward: 25, hint: "捨て山28個以上を作る", check: (s) => s.maxPileReached >= 28 },
+    { id: "ach_survival_5", title: "サバイバル5連覇", desc: "サバイバル連戦で5連勝を達成する。", reward: 35, hint: "サバイバル5連勝を達成する", check: (s) => s.bestSurvival >= 5 },
+    { id: "ach_boss_2", title: "四男爵の完全制覇（2周）", desc: "ボスラッシュを累計2回クリアする。", reward: 45, hint: "ボスラッシュを2回クリアする", check: (s) => s.bossClears >= 2 },
+    { id: "ach_wins_25", title: "エメラルドの熟練者", desc: "通算25勝を達成する。", reward: 30, hint: "通算25勝に到達する", check: (s) => s.wins >= 25 },
+    { id: "ach_draws_8", title: "均衡の調停者", desc: "同数決着（引き分け）を累計8回経験する。", reward: 25, hint: "引き分けを8回達成する", check: (s) => s.draws >= 8 },
+    { id: "ach_puzzles_10", title: "詰め32個皆伝", desc: "詰め32個パズル全10問をクリアする。", reward: 35, hint: "パズルを10問クリアする", check: (s) => s.solvedPuzzles.length >= 10 },
+    { id: "ach_missions_35", title: "五十の試練の達人", desc: "ミッションを累計35個達成する。", reward: 40, hint: "ミッション35個達成", check: (s) => s.claimedMissions.length >= 35 },
+    { id: "ach_shop_all", title: "サロン全品制覇", desc: "チップ交換所のアイテムを6種類以上解放する。", reward: 35, hint: "交換所アイテムを6種以上解放する", check: (s) => s.unlockedShop.length >= 6 }
+  ];
+
+  function buildFiftyMissions() {
+    const list = [];
+    const add = (id, title, desc, target, reward, metricKey) => {
+      list.push({ id, title, desc, target, reward, metricKey });
+    };
+
+    add("m01", "初陣の勝利", "対戦で1勝する", 1, 10, "wins");
+    add("m02", "三勝の道", "対戦で累計3勝する", 3, 15, "wins");
+    add("m03", "七勝の勢い", "対戦で累計7勝する", 7, 20, "wins");
+    add("m04", "十五勝の貫禄", "対戦で累計15勝する", 15, 30, "wins");
+    add("m05", "三十勝の伝説", "対戦で累計30勝する", 30, 45, "wins");
+    add("m06", "二連勝の波", "2連勝を達成する", 2, 15, "bestStreak");
+    add("m07", "三連勝の集中", "3連勝を達成する", 3, 25, "bestStreak");
+    add("m08", "六連勝の快進撃", "6連勝を達成する", 6, 40, "bestStreak");
+    add("m09", "上級初勝利", "難易度「上級」で1勝する", 1, 20, "hardWins");
+    add("m10", "上級八勝の熟練", "難易度「上級」で累計8勝する", 8, 45, "hardWins");
+
+    add("m11", "最初の提出", "ターン処理を累計5回行う", 5, 10, "turnsPlayed");
+    add("m12", "二十ターンの歩み", "ターン処理を累計20回行う", 20, 15, "turnsPlayed");
+    add("m13", "六十ターンの経験", "ターン処理を累計60回行う", 60, 25, "turnsPlayed");
+    add("m14", "百二十ターンの長旅", "ターン処理を累計120回行う", 120, 40, "turnsPlayed");
+    add("m15", "ブロック五十個提出", "累計50個のブロックを提出する", 50, 15, "totalSubmitted");
+    add("m16", "ブロック百五十個提出", "累計150個のブロックを提出する", 150, 25, "totalSubmitted");
+    add("m17", "ブロック三百個提出", "累計300個のブロックを提出する", 300, 40, "totalSubmitted");
+    add("m18", "大勝負の提出（8個以上）", "1ターンに8個以上を累計5回提出する", 5, 20, "heavySubCount");
+    add("m19", "最小数での粘り", "最低提出数ぴったりを累計15回出す", 15, 20, "exactMinCount");
+    add("m20", "同数発生の体験", "同数ターンを累計5回発生させる", 5, 20, "drawTurns");
+
+    add("m21", "捨て山15個到達", "捨て山15個以上を累計3回作る", 3, 15, "pile15Count");
+    add("m22", "捨て山20個突破", "捨て山20個以上を累計3回作る", 3, 20, "pile20Count");
+    add("m23", "捨て山25個の高み", "捨て山25個以上に1回到達する", 1, 25, "pile25Count");
+    add("m24", "無傷勝利の達成", "ブロックを奪われず1回勝利する", 1, 25, "noLossWins");
+    add("m25", "ノー同数勝利", "同数なしの試合で累計3回勝利する", 3, 20, "noDrawWins");
+    add("m26", "ピンチからの逆転", "所持数2個以下になった試合で1回勝利する", 1, 25, "lowStockWins");
+    add("m27", "引き分けの経験", "引き分けを累計2回達成する", 2, 15, "draws");
+    add("m28", "引き分け五回", "引き分けを累計5回達成する", 5, 25, "draws");
+    add("m29", "相手を0個で撃破", "相手の所持数を0個にして累計5回勝利する", 5, 20, "koByZeroCount");
+    add("m30", "最低数不足で撃破", "相手を最低提出数未満にして累計5回勝利する", 5, 25, "koByMinCount");
+
+    add("m31", "珈琲男爵に勝利", "珈琲男爵に累計2勝する", 2, 15, "vsCoffeeWins");
+    add("m32", "貴族夫人男爵に勝利", "貴族夫人男爵に累計2勝する", 2, 20, "vsLadyWins");
+    add("m33", "大富豪男爵に勝利", "大富豪男爵に累計2勝する", 2, 20, "vsTycoonWins");
+    add("m34", "賢者男爵に勝利", "賢者男爵に累計2勝する", 2, 30, "vsSageWins");
+    add("m35", "サバイバル二連勝", "サバイバルで2連勝を達成する", 2, 20, "bestSurvival");
+    add("m36", "サバイバル四連勝", "サバイバルで4連勝を達成する", 4, 35, "bestSurvival");
+    add("m37", "ボスラッシュ挑戦", "ボスラッシュを1回クリアする", 1, 35, "bossClears");
+    add("m38", "デイリー挑戦クリア", "デイリー挑戦を累計2回クリアする", 2, 25, "dailyClears");
+    add("m39", "パズル三問突破", "詰め32個パズルを累計3問クリアする", 3, 20, "puzzleClearCount");
+    add("m40", "パズル七問突破", "詰め32個パズルを累計7問クリアする", 7, 35, "puzzleClearCount");
+
+    add("m41", "チップ交換所デビュー", "交換所でアイテムを1つ解放する", 1, 15, "shopUnlocks");
+    add("m42", "交換所三種解放", "交換所でアイテムを3つ解放する", 3, 25, "shopUnlocks");
+    add("m43", "交換所五種解放", "交換所でアイテムを5つ解放する", 5, 40, "shopUnlocks");
+    add("m44", "初級で三勝", "難易度「初級」で累計3勝する", 3, 15, "easyWins");
+    add("m45", "中級で五勝", "難易度「中級」で累計5勝する", 5, 25, "normalWins");
+    add("m46", "短期決戦（4ターン以下勝利）", "4ターン以内の勝利を累計2回達成する", 2, 25, "fastWins");
+    add("m47", "長丁場（8ターン以上勝利）", "8ターン以上の勝利を累計2回達成する", 2, 25, "longWins");
+    add("m48", "累計五十戦到達", "通算50試合を完了する", 50, 35, "matchesPlayed");
+    add("m49", "実績五個解除", "実績を累計5個解除する", 5, 30, "achCount");
+    add("m50", "実績十個解除", "実績を累計10個解除する", 10, 50, "achCount");
+
+    return list;
+  }
+
+  const MISSIONS = buildFiftyMissions();
+
+  const SHOP_ITEMS = [
+    { id: "title_challenger", kind: "title", label: "テーブルの挑戦者", cost: 0, desc: "初期装備の称号。" },
+    { id: "title_strategist", kind: "title", label: "冷徹なる算段師", cost: 130, desc: "冷静に数字を読む者に贈られる称号（+100増し）。" },
+    { id: "title_baron_peer", kind: "title", label: "男爵の好敵手", cost: 160, desc: "男爵に実力を認められた証（+100増し）。" },
+    { id: "title_emerald_master", kind: "title", label: "エメラルドの支配者", cost: 1100, desc: "最高位の特別称号（+1000増し枠）。" },
+    { id: "theme_emerald", kind: "theme", themeKey: "emerald", label: "エメラルド卓（標準）", cost: 0, desc: "深い緑と金の落ち着いた標準テーブル。" },
+    { id: "theme_velvet", kind: "theme", themeKey: "velvet", label: "クリムゾンベルベット卓", cost: 140, desc: "深紅のベルベットが映える情熱のテーブル（+100増し）。" },
+    { id: "theme_sapphire", kind: "theme", themeKey: "sapphire", label: "ミッドナイトサファイア卓", cost: 150, desc: "静謐な夜空のような青のテーブル（+100増し）。" },
+    { id: "blocks_pastel", kind: "blocks", blockKey: "pastel", label: "パステルブロック仕様", cost: 135, desc: "テーブル上のブロックを柔らかな色合いに変更（+100増し）。" },
+    { id: "secret_lines", kind: "quote", label: "男爵の秘密のセリフ", cost: 135, desc: "対局中に男爵の特別な秘密セリフが登場（+100増し）。" }
+  ];
+
+  const PUZZLES = [
+    { title: "第1問：初手の余裕（各自16個）", stockA: 16, stockB: 16, pile: 0, minOpt: 1, maxOpt: 8, hint: "各自16個・捨て山0個（最低1個）の序盤。無理のない数で様子を見ましょう。", explain: "各自16個スタートの序盤は1〜8個程度で手数を整えつつ、相手の出方を見るのが基本です。" },
+    { title: "第2問：19個の境界線", stockA: 14, stockB: 13, pile: 19, minOpt: 1, maxOpt: 6, hint: "捨て山が19個！次のターンで最低提出数が2になります。", explain: "最低提出数2への移行を見据え、1〜6個程度で差を管理するのが有効です。" },
+    { title: "第3問：2個縛りの突破", stockA: 11, stockB: 8, pile: 22, minOpt: 2, maxOpt: 7, hint: "捨て山22個で最低2個が必要。相手の残り8個を意識しましょう。", explain: "相手は最大8個までしか出せないため、2〜7個で主導権を握る選択が有力です。" },
+    { title: "第4問：残り2個のピンチ", stockA: 2, stockB: 10, pile: 12, minOpt: 1, maxOpt: 2, hint: "あなたの所持数は2個。慎重に構えましょう。", explain: "所持数2個の時は1〜2個で生き残りと手数管理を優先するのが安全です。" },
+    { title: "第5問：同数狙いの攻防", stockA: 8, stockB: 8, pile: 18, minOpt: 1, maxOpt: 6, hint: "お互い8個で捨て山18個。捨て山を増やせば最低2個になります。", explain: "同数になれば両者の提出分が捨て山へ行き、一気に20個へ近づきます。" },
+    { title: "第6問：相手の少数を突く", stockA: 15, stockB: 3, pile: 10, minOpt: 3, maxOpt: 8, hint: "相手の所持数はわずか3個！", explain: "相手の最大提出数は3個。3〜8個を出せば相手を上回りやすくなります。" },
+    { title: "第7問：捨て山20の壁手前", stockA: 12, stockB: 11, pile: 19, minOpt: 1, maxOpt: 5, hint: "あと1個以上捨て山に入れば最低提出数が2になります。", explain: "1〜5個の範囲でバランス良く立ち回り、大勝負を避けるのが堅実です。" },
+    { title: "第8問：終盤の1個生存", stockA: 1, stockB: 6, pile: 8, minOpt: 1, maxOpt: 1, hint: "出せるのは1個だけ。捨て山が20未満なので生き残れます！", explain: "捨て山8個（最低1個）なら1個提出が可能。まずは生き残りましょう。" },
+    { title: "第9問：20個超えの慎重策", stockA: 9, stockB: 9, pile: 24, minOpt: 2, maxOpt: 6, hint: "最低2個が必要。9個全部出すと残り0個で負けてしまいます！", explain: "2〜6個で様子を見て、所持数0や最低提出数未満を避けるのが安全です。" },
+    { title: "第10問：差を広げる一撃", stockA: 16, stockB: 5, pile: 6, minOpt: 4, maxOpt: 9, hint: "各自16個基準の盤面。相手の5個を上回る数を考えましょう。", explain: "相手は最大5個までしか出せないため、4〜9個で差を広げやすくなります。" }
+  ];
+
+  const GUIDE_STEPS = [
+    { heading: "各自16個（合計32個）・捨て山0個から開始", body: "基本ルールは各自16個のブロックを持ってスタートします。ターン1から読み合いが始まります。" },
+    { heading: "最低提出数のルール", body: "捨て山が0〜19個なら最低1個、20個以上なら最低2個を提出します。処理後、0個または最低提出数未満なら敗北です。" },
+    { heading: "多い側が受け取る", body: "提出数が多い側は自分の提出分を捨て山に加え、相手の提出数と同じ個数を受け取ります。少ない側は自分の提出分だけ減ります。" },
+    { heading: "同数は両方捨て山へ", body: "両者の提出数が同じときは、お互いの提出分がそのまま捨て山へ送られます。同時に敗北条件を満たすと引き分けです。" },
+    { heading: "チップ増減・アドベンチャー・50のミッション", body: "勝利や旅路クリアでエメラルドチップが増え、敗北すると減少します（0未満にはなりません）。" }
+  ];
+
+  const SHOPKEEPER_LINES = [
+    "「基本は各自16個スタートだ！ 男爵たちの卓で勝てばチップが貯まるが、負けると減っちまうから気をつけなよ！」",
+    "「ふふ、お腹はぽっちゃりだが勘定はきっちりだ！ 何か気になる品はあるかい？」",
+    "「一番奥の特別称号は1100💎もするが、それだけの値打ちがある逸品さね！」"
+  ];
+
+  function defaultSave() {
+    return {
+      chips: 20,
+      wins: 0,
+      losses: 0,
+      draws: 0,
+      easyWins: 0,
+      normalWins: 0,
+      hardWins: 0,
+      streak: 0,
+      bestStreak: 0,
+      bestSurvival: 0,
+      bossClears: 0,
+      dailyClears: 0,
+      noLossWins: 0,
+      noDrawWins: 0,
+      lowStockWins: 0,
+      critComebackWins: 0,
+      maxPileReached: 0,
+      turnsPlayed: 0,
+      matchesPlayed: 0,
+      totalSubmitted: 0,
+      heavySubCount: 0,
+      exactMinCount: 0,
+      drawTurns: 0,
+      pile15Count: 0,
+      pile20Count: 0,
+      pile25Count: 0,
+      koByZeroCount: 0,
+      koByMinCount: 0,
+      fastWins: 0,
+      longWins: 0,
+      vsCoffeeWins: 0,
+      vsLadyWins: 0,
+      vsTycoonWins: 0,
+      vsSageWins: 0,
+      adventureCleared: [],
+      achievements: [],
+      claimedMissions: [],
+      unlockedShop: ["title_challenger", "theme_emerald"],
+      equippedTitle: "テーブルの挑戦者",
+      theme: "emerald",
+      blocksStyle: "default",
+      solvedPuzzles: [],
+      dailyClearedDate: "",
+      soundOn: true,
+      bgmOn: true
+    };
+  }
+
+  function loadSave() {
+    const base = defaultSave();
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return base;
+      const d = JSON.parse(raw);
+      if (!d || typeof d !== "object") return base;
+      Object.keys(base).forEach((k) => {
+        if (Array.isArray(base[k])) {
+          if (Array.isArray(d[k])) base[k] = d[k];
+        } else if (typeof base[k] === "number") {
+          if (Number.isFinite(d[k])) base[k] = d[k];
+        } else if (typeof base[k] === "boolean") {
+          if (typeof d[k] === "boolean") base[k] = d[k];
+        } else if (typeof base[k] === "string") {
+          if (typeof d[k] === "string") base[k] = d[k];
+        }
+      });
+      if (base.chips < 0) base.chips = 0;
+    } catch (_) {}
+    return base;
+  }
+
+  let saveData = loadSave();
+  function persistSave() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(saveData));
+    } catch (_) {}
+  }
+
+  function getMissionMetricValue(key) {
+    if (key === "puzzleClearCount") return saveData.solvedPuzzles.length;
+    if (key === "shopUnlocks") return saveData.unlockedShop.length;
+    if (key === "achCount") return saveData.achievements.length;
+    return Number(saveData[key] || 0);
+  }
+
+  function getClaimableMissionCount() {
+    return MISSIONS.filter((m) => !saveData.claimedMissions.includes(m.id) && getMissionMetricValue(m.metricKey) >= m.target).length;
+  }
+
+  let audioCtx = null;
+  let bgmTimer = null;
+  let bgmStep = 0;
+
+  function ensureAudio() {
+    try {
+      const AudioCtor = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtor) return null;
+      if (!audioCtx) audioCtx = new AudioCtor();
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function tone(freq, dur, type = "sine", vol = 0.04, delay = 0) {
+    if (!saveData.soundOn) return;
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    try {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      const t = ctx.currentTime + delay;
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, t);
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(vol, t + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + dur + 0.02);
+    } catch (_) {}
+  }
+
+  function sfx(kind) {
+    if (!saveData.soundOn) return;
+    if (kind === "click") tone(610, 0.05, "triangle", 0.025);
+    else if (kind === "land") {
+      tone(190, 0.08, "triangle", 0.045);
+      tone(118, 0.07, "sine", 0.02, 0.02);
+    } else if (kind === "cane") {
+      tone(108, 0.13, "triangle", 0.065);
+      tone(248, 0.06, "sine", 0.02, 0.03);
+    } else if (kind === "win") {
+      tone(523.25, 0.16, "sine", 0.045, 0);
+      tone(659.25, 0.18, "sine", 0.045, 0.12);
+      tone(783.99, 0.28, "sine", 0.05, 0.24);
+    } else if (kind === "lose") {
+      tone(329.63, 0.2, "triangle", 0.04, 0);
+      tone(246.94, 0.28, "triangle", 0.04, 0.16);
+    } else if (kind === "draw") {
+      tone(440, 0.16, "sine", 0.03, 0);
+      tone(440, 0.16, "sine", 0.03, 0.2);
+    }
+  }
+
+  const loungeChords = [
+    [146.83, 174.61, 220.0, 261.63],
+    [110.0, 130.81, 164.81, 196.0],
+    [130.81, 155.56, 196.0, 233.08],
+    [98.0, 123.47, 146.83, 185.0]
+  ];
+
+  function playBgmBar() {
+    if (!saveData.bgmOn) return;
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    try {
+      const start = ctx.currentTime + 0.06;
+      const chord = loungeChords[bgmStep % loungeChords.length];
+      chord.forEach((f, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const lp = ctx.createBiquadFilter();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(f, start + idx * 0.02);
+        lp.type = "lowpass";
+        lp.frequency.value = 1150;
+        gain.gain.setValueAtTime(0.0001, start + idx * 0.02);
+        gain.gain.linearRampToValueAtTime(0.008, start + idx * 0.02 + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + 2.5);
+        osc.connect(lp);
+        lp.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(start + idx * 0.02);
+        osc.stop(start + 2.55);
+      });
+      bgmStep++;
+      bgmTimer = setTimeout(playBgmBar, 3000);
+    } catch (_) {}
+  }
+
+  function startBgm() {
+    if (!saveData.bgmOn || bgmTimer) return;
+    playBgmBar();
+  }
+
+  function stopBgm() {
+    if (bgmTimer) {
+      clearTimeout(bgmTimer);
+      bgmTimer = null;
+    }
+  }
+
+  function showToast(message) {
+    const area = document.getElementById("toastArea");
+    if (!area) return;
+    const item = document.createElement("div");
+    item.className = "rounded-xl bg-emerald-950/95 border border-amber-400/70 px-3.5 py-2 text-xs font-bold text-amber-100 shadow-lg";
+    item.textContent = message;
+    area.appendChild(item);
+    setTimeout(() => {
+      if (item && item.parentNode) item.remove();
+    }, 3000);
+  }
+
+  function applyThemeVisuals() {
+    document.body.classList.remove("theme-velvet", "theme-sapphire", "theme-blocks-pastel");
+    if (saveData.theme === "velvet") document.body.classList.add("theme-velvet");
+    else if (saveData.theme === "sapphire") document.body.classList.add("theme-sapphire");
+    if (saveData.blocksStyle === "pastel") document.body.classList.add("theme-blocks-pastel");
+  }
+
+  function getTodayDateKey() {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, "0");
+    const d = String(now.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+  }
+
+  function getDailyConfig() {
+    const key = getTodayDateKey();
+    let hash = 0;
+    for (let i = 0; i < key.length; i++) hash = (hash * 31 + key.charCodeAt(i)) >>> 0;
+    const rival = RIVALS[hash % RIVALS.length];
+    const startPile = (hash % 5) * 3;
+    return { key, rival, startPile, diff: "normal" };
+  }
+
+  function minSubmission(pile, threshold = 20) {
+    return pile >= threshold ? 2 : 1;
+  }
+
+  function applyTurnRule(stocks, pile, a, b) {
+    const next = [stocks[0], stocks[1]];
+    let nextPile = pile;
+    if (a > b) {
+      next[0] = next[0] - a + b;
+      next[1] = next[1] - b;
+      nextPile += a;
+    } else if (b > a) {
+      next[0] = next[0] - a;
+      next[1] = next[1] - b + a;
+      nextPile += b;
+    } else {
+      next[0] = next[0] - a;
+      next[1] = next[1] - b;
+      nextPile += a + b;
+    }
+    return { stocks: next, pile: nextPile };
+  }
+
+  function scoreStateForBaron(nextState, threshold) {
+    const nMin = minSubmission(nextState.pile, threshold);
+    const aOut = nextState.stocks[0] <= 0 || nextState.stocks[0] < nMin;
+    const bOut = nextState.stocks[1] <= 0 || nextState.stocks[1] < nMin;
+    if (aOut && bOut) return 0;
+    if (bOut) return -1000;
+    if (aOut) return 1000;
+
+    const stockDiff = nextState.stocks[1] - nextState.stocks[0];
+    const riskPenalty = (nextState.stocks[0] < nMin + 2 ? -2 : 0) + (nextState.stocks[1] < nMin + 2 ? 2 : 0);
+    const reserveBonus = Math.min(nextState.stocks[1], 8) - Math.min(nextState.stocks[0], 8);
+    return stockDiff * 3 + riskPenalty + reserveBonus * 0.35;
+  }
+
+  function chooseBaronMove(current, diff, threshold = 20) {
+    const min = minSubmission(current.pile, threshold);
+    const max = current.stocks[1];
+    if (max < min) return min;
+    const options = [];
+    for (let n = min; n <= max; n++) options.push(n);
+
+    if (diff === "easy") {
+      return options[Math.floor(Math.random() * options.length)];
+    }
+
+    if (diff === "normal") {
+      const weights = options.map((n) => 1 / Math.pow(1 + (n - min), 1.65));
+      const sum = weights.reduce((acc, w) => acc + w, 0);
+      let r = Math.random() * sum;
+      for (let i = 0; i < options.length; i++) {
+        r -= weights[i];
+        if (r <= 0) return options[i];
+      }
+      return options[0];
+    }
+
+    const scored = options.map((n) => {
+      const hMin = minSubmission(current.pile, threshold);
+      const vals = [];
+      for (let h = hMin; h <= current.stocks[0]; h++) {
+        vals.push(scoreStateForBaron(applyTurnRule(current.stocks, current.pile, h, n), threshold));
+      }
+      const avg = vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : 0;
+      const worst = vals.length ? Math.min(...vals) : -1000;
+      return { n, score: avg * 0.72 + worst * 0.28 };
+    });
+    const best = Math.max(...scored.map((s) => s.score));
+    const candidates = scored
+      .filter((s) => s.score >= best - 5.5)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 4);
+    const weights = candidates.map((_, idx) => Math.exp(-idx / 1.15));
+    const total = weights.reduce((a, b) => a + b, 0);
+    let r = Math.random() * total;
+    for (let i = 0; i < candidates.length; i++) {
+      r -= weights[i];
+      if (r <= 0) return candidates[i].n;
+    }
+    return candidates[candidates.length - 1].n;
+  }
+
+  let selectedMode = "cpu";
+  let selectedRivalId = RIVALS[0].id;
+  let selectedDiff = "normal";
+  let match = null;
+  let activePlayer = 0;
+  let pendingSubs = [null, null];
+  let phase = "setup";
+  let thinkTimer = null;
+  let lastSummary = "";
+  let currentSubModalKind = null;
+  let missionFilter = "all";
+  let shopKeeperMood = "idle";
+  let shopKeeperSpeech = SHOPKEEPER_LINES[0];
+  let shopTalkIndex = 0;
+  let resetConfirmStep = 1;
+  let guideIndex = 0;
+
+  function currentRival() {
+    if (!match) return RIVALS.find((r) => r.id === selectedRivalId) || RIVALS[0];
+    if (match.mode === "boss") return RIVALS[match.bossIndex % RIVALS.length];
+    if (match.mode === "puzzle") {
+      const puz = PUZZLES[match.puzzleIndex] || PUZZLES[0];
+      return RIVALS.find((r) => r.id === match.rivalId) || RIVALS[(match.puzzleIndex || 0) % RIVALS.length] || puz;
+    }
+    return RIVALS.find((r) => r.id === match.rivalId) || RIVALS[0];
+  }
+
+  function resetTableAnimations() {
+    if (thinkTimer) {
+      clearTimeout(thinkTimer);
+      thinkTimer = null;
+    }
+    const rig = document.getElementById("baronCaneRig");
+    if (rig) rig.classList.remove("tapping");
+    const sA = document.getElementById("tableStackA");
+    const sB = document.getElementById("tableStackB");
+    if (sA) sA.innerHTML = "";
+    if (sB) sB.innerHTML = "";
+  }
+
+  function setPuzzleAssistText(text = "") {
+    const assistEl = document.getElementById("puzzleAssistLine");
+    if (!assistEl) return;
+    if (match && match.mode === "puzzle" && text) {
+      assistEl.textContent = text;
+      assistEl.classList.remove("hidden");
+    } else {
+      assistEl.textContent = "";
+      assistEl.classList.add("hidden");
+    }
+  }
+
+  function syncBaronReaction(emotion, labelSuffix, quote, tapCane = false) {
+    const rival = currentRival();
+    const isHuman = match && match.mode === "human";
+    const nameLabel = isHuman ? "2人対戦" : `${rival.name}（${rival.roleTag}）`;
+    document.getElementById("baronEmotionLabel").textContent = `${nameLabel}・${labelSuffix}`;
+    document.getElementById("baronQuoteText").textContent = quote;
+    drawCoarseBaronPortrait(document.getElementById("activeBaronCanvas"), rival, emotion);
+
+    const rig = document.getElementById("baronCaneRig");
+    if (tapCane && rig && !isHuman) {
+      rig.classList.remove("tapping");
+      void rig.offsetWidth;
+      rig.classList.add("tapping");
+      sfx("cane");
+      setTimeout(() => {
+        if (rig) rig.classList.remove("tapping");
+      }, 580);
+    }
+  }
+
+  function renderRivalSelector() {
+    const grid = document.getElementById("rivalCardsGrid");
+    if (!grid) return;
+    grid.innerHTML = "";
+    RIVALS.forEach((r) => {
+      const active = r.id === selectedRivalId;
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = `rounded-xl p-2 text-left flex items-center gap-2 transition cursor-pointer ${
+        active
+          ? "bg-emerald-800/85 border-2 border-amber-300 shadow"
+          : "bg-black/30 border border-amber-400/25 hover:border-amber-300/60"
+      }`;
+      const cvs = document.createElement("canvas");
+      cvs.width = 16;
+      cvs.height = 16;
+      cvs.className = "pixel-art w-11 h-11 rounded-lg border border-amber-400/50 bg-emerald-950 shrink-0";
+      drawCoarseBaronPortrait(cvs, r, "idle");
+
+      const info = document.createElement("div");
+      info.className = "min-w-0";
+      info.innerHTML = `
+        <div class="text-xs font-extrabold text-amber-200 truncate">${r.name}</div>
+        <div class="text-[10px] text-stone-300 truncate">${r.roleTag}</div>
+      `;
+
+      card.appendChild(cvs);
+      card.appendChild(info);
+      card.addEventListener("click", () => {
+        sfx("click");
+        selectedRivalId = r.id;
+        renderRivalSelector();
+      });
+      grid.appendChild(card);
+    });
+  }
+
+  function updateHeaderStats() {
+    if (saveData.chips < 0) saveData.chips = 0;
+    document.getElementById("chipCount").textContent = `${saveData.chips} 💎`;
+    document.getElementById("titleBadge").textContent = `称号：${saveData.equippedTitle}`;
+    const pct = Math.round((saveData.achievements.length / ACHIEVEMENTS.length) * 100);
+    const claimable = getClaimableMissionCount();
+    const claimNote = claimable > 0 ? `（受取可 ${claimable}）` : "";
+    document.getElementById("statsSummaryLine").textContent =
+      `実績 ${saveData.achievements.length}/${ACHIEVEMENTS.length}（${pct}%）｜ミッション ${saveData.claimedMissions.length}/${MISSIONS.length}${claimNote}｜旅路 ${saveData.adventureCleared.length}/${ADVENTURE_CHAPTERS.length}章｜通算 ${saveData.wins}勝 ${saveData.losses}敗 ${saveData.draws}分`;
+    document.getElementById("missionBtn").textContent = claimable > 0 ? `📜 ミッション(50) ✨${claimable}` : "📜 ミッション(50)";
+    document.getElementById("sfxToggleBtn").textContent = saveData.soundOn ? "🔊 効果音 ON" : "🔇 効果音 OFF";
+    document.getElementById("sfxToggleBtn").setAttribute("aria-pressed", String(saveData.soundOn));
+    document.getElementById("bgmToggleBtn").textContent = saveData.bgmOn ? "🎷 BGM ON" : "🎵 BGM OFF";
+    document.getElementById("bgmToggleBtn").setAttribute("aria-pressed", String(saveData.bgmOn));
+  }
+
+  function checkAndUnlockAchievements() {
+    if (!match || match.isPractice) return;
+    let newlyUnlocked = false;
+    ACHIEVEMENTS.forEach((a) => {
+      if (!saveData.achievements.includes(a.id) && a.check(saveData)) {
+        saveData.achievements.push(a.id);
+        saveData.chips += a.reward;
+        newlyUnlocked = true;
+        showToast(`🏆 実績解除「${a.title}」！ +${a.reward} 💎`);
+      }
+    });
+    if (newlyUnlocked) persistSave();
+  }
+
+  function adjustChipsOnOutcome(outcome) {
+    if (!match || match.isPractice) return { delta: 0, text: "練習モードのためチップ変動なし" };
+    if (outcome === "win") {
+      const advChapter = match.mode === "adventure" ? ADVENTURE_CHAPTERS[match.adventureIndex] : null;
+      const baseGain = advChapter ? advChapter.rewardChips : (match.mode === "boss" ? 35 : match.mode === "survival" ? 25 : 18);
+      saveData.chips += baseGain;
+      return { delta: baseGain, text: `勝利報酬：+${baseGain} 💎（現在 ${saveData.chips} 💎）` };
+    }
+    if (outcome === "lose") {
+      const loss = match.mode === "boss" ? 20 : (match.mode === "survival" || match.mode === "adventure") ? 15 : 12;
+      const before = saveData.chips;
+      saveData.chips = Math.max(0, saveData.chips - loss);
+      const actualLoss = before - saveData.chips;
+      return {
+        delta: -actualLoss,
+        text: actualLoss > 0
+          ? `敗北ペナルティ：-${actualLoss} 💎（現在 ${saveData.chips} 💎）`
+          : `敗北ペナルティ：チップは0 💎のため減少なし`
+      };
+    }
+    const before = saveData.chips;
+    saveData.chips = Math.max(0, saveData.chips - 4);
+    const actualLoss = before - saveData.chips;
+    return {
+      delta: -actualLoss,
+      text: actualLoss > 0
+        ? `引き分け調整：-${actualLoss} 💎（現在 ${saveData.chips} 💎）`
+        : `引き分け調整：チップは0 💎のため減少なし`
+    };
+  }
+
+  function renderTableCubes(containerId, count) {
+    const el = document.getElementById(containerId);
+    if (!el) return;
+    el.innerHTML = "";
+    const n = Math.min(Math.max(0, count), 20);
+    for (let i = 0; i < n; i++) {
+      const c = document.createElement("span");
+      c.className = "piece-cube";
+      el.appendChild(c);
+      setTimeout(() => {
+        if (c && c.parentNode) {
+          c.classList.add("landed");
+          if (i % 4 === 0) sfx("land");
+        }
+      }, i * 50);
+    }
+    const label = document.createElement("span");
+    label.className = "text-[10px] font-bold text-amber-100 bg-black/45 px-1.5 py-0.5 rounded-full tabular-nums";
+    label.textContent = `${count}個`;
+    el.appendChild(label);
+  }
+
+  function renderGameHud() {
+    if (!match) return;
+    const minReq = minSubmission(match.pile, match.threshold);
+    document.getElementById("statTurn").textContent = String(match.turn);
+    document.getElementById("statPile").textContent = String(match.pile);
+    document.getElementById("statMin").textContent = String(minReq);
+    document.getElementById("statStockA").textContent = String(match.stocks[0]);
+    document.getElementById("statStockB").textContent = String(match.stocks[1]);
+
+    const minBox = document.getElementById("statMinBox");
+    const felt = document.getElementById("emeraldTableScene");
+    if (minReq >= 2) {
+      minBox.classList.add("border-amber-300");
+      felt.classList.add("min-two-active");
+    } else {
+      minBox.classList.remove("border-amber-300");
+      felt.classList.remove("min-two-active");
+    }
+
+    const oppName = match.mode === "human" ? "プレイヤーB" : currentRival().name;
+    document.getElementById("statOppTitle").textContent = oppName;
+    document.getElementById("tableOppName").textContent = oppName;
+    document.getElementById("revealSubBName").textContent = oppName;
+
+    let pill = "男爵と対戦";
+    if (match.mode === "human") pill = "2人対戦";
+    else if (match.mode === "survival") pill = `サバイバル ${match.survivalWins + 1}連勝目`;
+    else if (match.mode === "boss") pill = `ボスラッシュ ${match.bossIndex + 1}/${RIVALS.length}`;
+    else if (match.mode === "adventure") {
+      const ch = ADVENTURE_CHAPTERS[match.adventureIndex] || ADVENTURE_CHAPTERS[0];
+      pill = `旅路 第${ch.chapter}章`;
+    } else if (match.mode === "daily") pill = "デイリー挑戦";
+    else if (match.mode === "puzzle") {
+      const puz = PUZZLES[match.puzzleIndex] || PUZZLES[0];
+      pill = `詰めパズル｜${puz.title}（担当：${currentRival().name}）`;
+    }
+    if (match.isPractice) pill += "・練習";
+    document.getElementById("modePill").textContent = pill;
+
+    const histBox = document.getElementById("historyBox");
+    document.getElementById("historyBadge").textContent = `${match.history.length}ターン`;
+    if (!match.history.length) {
+      histBox.innerHTML = '<p class="text-stone-400">まだ履歴はありません。</p>';
+    } else {
+      histBox.innerHTML = match.history
+        .slice()
+        .reverse()
+        .map((h) =>
+          `<div class="rounded-lg bg-black/30 border border-amber-400/20 px-2.5 py-1 flex flex-wrap items-center justify-between gap-1">
+            <span><strong class="text-amber-300">T${h.turn}</strong> A:${h.a} / B:${h.b} — ${h.note}</span>
+            <span class="text-stone-300 tabular-nums">残 A${h.stockA}・B${h.stockB}｜山${h.pile}</span>
+          </div>`
+        )
+        .join("");
+    }
+  }
+
+  function setPhase(nextPhase) {
+    phase = nextPhase;
+    document.getElementById("phaseChoice").classList.toggle("hidden", nextPhase !== "choice");
+    document.getElementById("phasePass").classList.toggle("hidden", nextPhase !== "pass");
+    document.getElementById("phaseThinking").classList.toggle("hidden", nextPhase !== "thinking");
+    document.getElementById("phaseReveal").classList.toggle("hidden", nextPhase !== "reveal");
+    document.getElementById("phaseEnd").classList.toggle("hidden", nextPhase !== "end");
+  }
+
+  function refreshChoiceControls() {
+    if (!match) return;
+    const minReq = minSubmission(match.pile, match.threshold);
+    const maxStock = match.stocks[activePlayer];
+    const slider = document.getElementById("pieceSlider");
+    const val = Math.max(minReq, Math.min(maxStock, Number(slider.value) || minReq));
+    slider.value = String(val);
+    document.getElementById("pieceValueOut").textContent = String(val);
+    document.getElementById("choiceRangeLabel").textContent = `最低 ${minReq}個 〜 最大 ${maxStock}個`;
+    const who = match.mode === "human" ? (activePlayer === 0 ? "プレイヤーA" : "プレイヤーB") : "あなた";
+    document.getElementById("choiceTitle").textContent = `${who}の提出数`;
+    document.getElementById("confirmSubmitBtn").disabled = maxStock < minReq;
+  }
+
+  function beginPlayerTurn(playerIndex) {
+    activePlayer = playerIndex;
+    const minReq = minSubmission(match.pile, match.threshold);
+    const maxStock = match.stocks[activePlayer];
+    const slider = document.getElementById("pieceSlider");
+    slider.min = String(minReq);
+    slider.max = String(Math.max(minReq, maxStock));
+    slider.value = String(Math.min(maxStock, minReq));
+    refreshChoiceControls();
+    setPhase("choice");
+    document.getElementById("tableStatusLine").textContent = "提出する個数を選び、テーブルへ出しましょう。";
+  }
+
+  function beginBaronThinking() {
+    const rival = currentRival();
+    pendingSubs[1] = chooseBaronMove(match, match.diff, match.threshold);
+    setPhase("thinking");
+    syncBaronReaction("think", "思考中", rival.lines.think, false);
+    if (thinkTimer) clearTimeout(thinkTimer);
+    thinkTimer = setTimeout(() => {
+      openReveal();
+    }, 600);
+  }
+
+  function openReveal() {
+    if (!match) return;
+    if (thinkTimer) {
+      clearTimeout(thinkTimer);
+      thinkTimer = null;
+    }
+    const [a, b] = pendingSubs;
+    document.getElementById("revealSubA").textContent = `${a}個`;
+    document.getElementById("revealSubB").textContent = `${b}個`;
+    if (a > b) {
+      document.getElementById("revealCompareText").textContent = `Aの提出数が多く、Bの提出数と同じ ${b}個を受け取ります。`;
+    } else if (b > a) {
+      document.getElementById("revealCompareText").textContent = `Bの提出数が多く、Aの提出数と同じ ${a}個を受け取ります。`;
+    } else {
+      document.getElementById("revealCompareText").textContent = "同数！両者の提出分が捨て山へ加わります。";
+    }
+    renderTableCubes("tableStackA", a);
+    renderTableCubes("tableStackB", b);
+    document.getElementById("tableStatusLine").textContent = `公開：A ${a}個 ／ B ${b}個`;
+    if (match.mode !== "human" && match.mode !== "puzzle") {
+      const rival = currentRival();
+      const hasSecret = saveData.unlockedShop.includes("secret_lines");
+      const quote = hasSecret && Math.random() < 0.35
+        ? "「秘密を教えよう……32個の均衡を崩すのは、いつも最後の一手さ。」"
+        : `「${b}個を出してみたよ。さて、どうなるかな？」`;
+      syncBaronReaction("idle", "公開", quote, true);
+    }
+    setPhase("reveal");
+  }
+
+  function settleTurn() {
+    if (!match || phase !== "reveal") return;
+    const [a, b] = pendingSubs;
+    const prevA = match.stocks[0];
+    const minBefore = minSubmission(match.pile, match.threshold);
+    const res = applyTurnRule(match.stocks, match.pile, a, b);
+    const nextMin = minSubmission(res.pile, match.threshold);
+    const aOut = res.stocks[0] <= 0 || res.stocks[0] < nextMin;
+    const bOut = res.stocks[1] <= 0 || res.stocks[1] < nextMin;
+
+    if (res.stocks[0] < prevA - a) match.lostStockToOpp = true;
+    if (a === b) match.hadDraw = true;
+    match.lowestStockA = Math.min(match.lowestStockA, res.stocks[0]);
+    match.highestPile = Math.max(match.highestPile, res.pile);
+
+    if (!match.isPractice) {
+      saveData.turnsPlayed += 1;
+      saveData.totalSubmitted += a;
+      if (a >= 8) saveData.heavySubCount += 1;
+      if (a === minBefore) saveData.exactMinCount += 1;
+      if (a === b) saveData.drawTurns += 1;
+      if (res.pile >= 15) saveData.pile15Count += 1;
+      if (res.pile >= 20) saveData.pile20Count += 1;
+      if (res.pile >= 25) saveData.pile25Count += 1;
+      if (res.pile > saveData.maxPileReached) saveData.maxPileReached = res.pile;
+      persistSave();
+    }
+
+    let note = "同数：両者捨て山へ";
+    if (a > b) note = `Aが多く提出（+${b}個）`;
+    else if (b > a) note = `Bが多く提出（B+${a}個）`;
+
+    match.history.push({
+      turn: match.turn,
+      a,
+      b,
+      stockA: res.stocks[0],
+      stockB: res.stocks[1],
+      pile: res.pile,
+      note
+    });
+
+    match.stocks = res.stocks;
+    match.pile = res.pile;
+    match.turn += 1;
+    pendingSubs = [null, null];
+    renderGameHud();
+
+    if (aOut || bOut) {
+      let outcome = "draw";
+      let headline = "引き分け！";
+      let detail = "両者とも敗北条件を満たしたため引き分けです。";
+      let koReason = "draw";
+      if (aOut && !bOut) {
+        outcome = "lose";
+        headline = match.mode === "human" ? "プレイヤーBの勝利" : `${currentRival().name}の勝利`;
+        detail = match.stocks[0] <= 0
+          ? "Aの所持数が0個になりました。"
+          : `Aの所持数（${match.stocks[0]}個）が最低提出数（${nextMin}個）未満になりました。`;
+      } else if (bOut && !aOut) {
+        outcome = "win";
+        headline = match.mode === "human" ? "プレイヤーAの勝利" : "あなたの勝利！";
+        if (match.stocks[1] <= 0) {
+          detail = "Bの所持数が0個になりました。";
+          koReason = "zero";
+        } else {
+          detail = `Bの所持数（${match.stocks[1]}個）が最低提出数（${nextMin}個）未満になりました。`;
+          koReason = "min";
+        }
+      }
+      finishMatch(outcome, headline, detail, koReason);
+    } else {
+      if (match.mode !== "human") {
+        const rival = currentRival();
+        if (b > a) syncBaronReaction("happy", "優勢", rival.lines.happy, false);
+        else if (a > b) syncBaronReaction("angry", "警戒", rival.lines.angry, false);
+        else syncBaronReaction("surprised", "同数", rival.lines.draw, false);
+      }
+      beginPlayerTurn(0);
+    }
+  }
+
+  function finishMatch(outcome, headline, detail, koReason) {
+    setPhase("end");
+    const box = document.getElementById("endResultBox");
+    box.className = "rounded-2xl p-3.5 text-center border";
+    const rival = currentRival();
+    const turnsUsed = match.history.length;
+
+    if (!match.isPractice) {
+      saveData.matchesPlayed += 1;
+      if (outcome === "win") {
+        saveData.wins += 1;
+        saveData.streak += 1;
+        if (saveData.streak > saveData.bestStreak) saveData.bestStreak = saveData.streak;
+        if (!match.lostStockToOpp) saveData.noLossWins += 1;
+        if (!match.hadDraw) saveData.noDrawWins += 1;
+        if (match.lowestStockA <= 2) saveData.lowStockWins += 1;
+        if (match.lowestStockA <= 1) saveData.critComebackWins += 1;
+        if (koReason === "zero") saveData.koByZeroCount += 1;
+        if (koReason === "min") saveData.koByMinCount += 1;
+        if (turnsUsed <= 4) saveData.fastWins += 1;
+        if (turnsUsed >= 8) saveData.longWins += 1;
+
+        const effDiff = match.mode === "boss" ? rival.baseDiff : match.diff;
+        if (effDiff === "easy") saveData.easyWins += 1;
+        else if (effDiff === "normal") saveData.normalWins += 1;
+        else if (effDiff === "hard") saveData.hardWins += 1;
+
+        if (rival.id === "coffee_baron") saveData.vsCoffeeWins += 1;
+        else if (rival.id === "noble_lady") saveData.vsLadyWins += 1;
+        else if (rival.id === "tycoon_baron") saveData.vsTycoonWins += 1;
+        else if (rival.id === "sage_baron") saveData.vsSageWins += 1;
+
+        if (match.mode === "survival") {
+          match.survivalWins += 1;
+          if (match.survivalWins > saveData.bestSurvival) saveData.bestSurvival = match.survivalWins;
+        }
+        if (match.mode === "boss" && match.bossIndex >= RIVALS.length - 1) {
+          saveData.bossClears += 1;
+        }
+        if (match.mode === "daily") {
+          saveData.dailyClears += 1;
+          saveData.dailyClearedDate = getTodayDateKey();
+        }
+        if (match.mode === "adventure") {
+          const chNum = ADVENTURE_CHAPTERS[match.adventureIndex].chapter;
+          if (!saveData.adventureCleared.includes(chNum)) {
+            saveData.adventureCleared.push(chNum);
+            showToast(`🗺️ アドベンチャー第${chNum}章を突破！`);
+          }
+        }
+      } else if (outcome === "lose") {
+        saveData.losses += 1;
+        saveData.streak = 0;
+        if (match.mode === "survival") match.survivalWins = 0;
+      } else {
+        saveData.draws += 1;
+      }
+      persistSave();
+    }
+
+    const chipRes = adjustChipsOnOutcome(outcome);
+    checkAndUnlockAchievements();
+    persistSave();
+
+    if (outcome === "win") {
+      box.classList.add("bg-emerald-900/75", "border-amber-300", "text-amber-100");
+      sfx("win");
+      if (match.mode !== "human") syncBaronReaction("sad", "敗北", rival.lines.sad, false);
+    } else if (outcome === "lose") {
+      box.classList.add("bg-rose-950/75", "border-rose-400/70", "text-rose-100");
+      sfx("lose");
+      if (match.mode !== "human") syncBaronReaction("happy", "勝利", rival.lines.happy, true);
+    } else {
+      box.classList.add("bg-amber-950/70", "border-amber-400/60", "text-amber-100");
+      sfx("draw");
+      if (match.mode !== "human") syncBaronReaction("surprised", "引き分け", rival.lines.draw, false);
+    }
+
+    document.getElementById("endHeadline").textContent = headline;
+    document.getElementById("endDetailText").textContent =
+      `${detail}（${turnsUsed}ターン｜残A ${match.stocks[0]} / 残B ${match.stocks[1]} / 山 ${match.pile}）`;
+    document.getElementById("endBonusBadge").textContent = chipRes.text;
+
+    const nextBtn = document.getElementById("rematchBtn");
+    if (match.mode === "puzzle") {
+      nextBtn.textContent = "次のパズルへ";
+    } else if (match.mode === "adventure" && outcome === "win" && match.adventureIndex < ADVENTURE_CHAPTERS.length - 1) {
+      nextBtn.textContent = `次の章へ（第${match.adventureIndex + 2}章）`;
+    } else if (match.mode === "boss" && outcome === "win" && match.bossIndex < RIVALS.length - 1) {
+      nextBtn.textContent = `次の男爵へ（${match.bossIndex + 2}/${RIVALS.length}）`;
+    } else if (match.mode === "survival" && outcome === "win") {
+      nextBtn.textContent = `次の連戦へ（${match.survivalWins + 1}勝目）`;
+    } else {
+      nextBtn.textContent = "もう一度遊ぶ";
+    }
+
+    lastSummary =
+      `【32個ゲーム｜男爵とエメラルドテーブル】\n` +
+      `結果：${headline} — ${detail}\n` +
+      `チップ変化：${chipRes.text}\n` +
+      `ターン数：${turnsUsed}｜最終：A ${match.stocks[0]}個 / B ${match.stocks[1]}個 / 捨て山 ${match.pile}個\n` +
+      `称号：${saveData.equippedTitle}｜チップ：${saveData.chips}💎`;
+
+    updateHeaderStats();
+  }
+
+  function updatePresetDescription() {
+    const val = document.getElementById("rulePresetSelect").value;
+    const note = document.getElementById("rulePresetNote");
+    if (val === "speed") {
+      note.textContent = "スピード戦：各自12個スタート・捨て山15個以上で最低2個になります。";
+    } else if (val === "long") {
+      note.textContent = "ロング戦：各自24個スタート・捨て山20個以上で最低2個になります。";
+    } else if (val === "practice") {
+      note.textContent = "練習モード：各自16個スタート・戦績／ミッション／実績／チップ変動なしの練習戦です。";
+    } else {
+      note.textContent = "基本ルールは各自16個（合計32個）所持・捨て山0個・ターン1からスタートします。";
+    }
+  }
+
+  function startNewMatch(opts = {}) {
+    resetTableAnimations();
+    const preset = document.getElementById("rulePresetSelect").value;
+    let initStock = Number.isFinite(opts.initStock) ? opts.initStock : 16;
+    let threshold = Number.isFinite(opts.threshold) ? opts.threshold : 20;
+    let isPractice = false;
+
+    if (!Number.isFinite(opts.initStock) && !Number.isFinite(opts.threshold)) {
+      if (preset === "speed") {
+        initStock = 12;
+        threshold = 15;
+      } else if (preset === "long") {
+        initStock = 24;
+        threshold = 20;
+      } else if (preset === "practice") {
+        initStock = 16;
+        isPractice = true;
+      }
+    }
+
+    const mode = opts.mode || selectedMode;
+    const rivalId = opts.rivalId || selectedRivalId;
+    const diff = opts.diff || selectedDiff;
+    const bossIndex = Number.isInteger(opts.bossIndex) ? opts.bossIndex : 0;
+    const adventureIndex = Number.isInteger(opts.adventureIndex) ? opts.adventureIndex : 0;
+    const survivalWins = Number.isInteger(opts.survivalWins) ? opts.survivalWins : 0;
+    const startPile = Number.isFinite(opts.startPile) ? opts.startPile : 0;
+
+    match = {
+      mode,
+      rivalId,
+      diff,
+      bossIndex,
+      adventureIndex,
+      survivalWins,
+      initStock,
+      threshold,
+      isPractice,
+      turn: 1,
+      pile: startPile,
+      stocks: [initStock, initStock],
+      history: [],
+      lostStockToOpp: false,
+      hadDraw: false,
+      lowestStockA: initStock,
+      highestPile: startPile
+    };
+    pendingSubs = [null, null];
+
+    document.getElementById("setupPanel").classList.add("hidden");
+    document.getElementById("gameWorkspace").classList.remove("hidden");
+    setPuzzleAssistText("");
+
+    if (mode === "human") {
+      syncBaronReaction("idle", "2人対戦", "「画面を隠して交代しながら、2人の読み合いを楽しもう。」", false);
+    } else {
+      const r = currentRival();
+      syncBaronReaction("idle", "余裕", r.lines.idle, true);
+    }
+
+    renderGameHud();
+    beginPlayerTurn(0);
+  }
+
+  function startAdventureChapter(chapterIdx) {
+    const ch = ADVENTURE_CHAPTERS[chapterIdx];
+    if (!ch) return;
+    closeSubModal();
+    startNewMatch({
+      mode: "adventure",
+      adventureIndex: chapterIdx,
+      rivalId: ch.rivalId,
+      diff: ch.diff,
+      initStock: ch.initStock,
+      threshold: ch.threshold,
+      startPile: ch.startPile
+    });
+  }
+
+  function startPuzzleMatch(index) {
+    resetTableAnimations();
+    const p = PUZZLES[index] || PUZZLES[0];
+    const assignedRival = RIVALS[index % RIVALS.length];
+    match = {
+      mode: "puzzle",
+      puzzleIndex: index,
+      rivalId: assignedRival.id,
+      diff: "normal",
+      bossIndex: 0,
+      adventureIndex: 0,
+      survivalWins: 0,
+      initStock: p.stockA,
+      threshold: 20,
+      isPractice: false,
+      turn: 1,
+      pile: p.pile,
+      stocks: [p.stockA, p.stockB],
+      history: [],
+      lostStockToOpp: false,
+      hadDraw: false,
+      lowestStockA: p.stockA,
+      highestPile: p.pile
+    };
+    pendingSubs = [null, null];
+
+    closeSubModal();
+    document.getElementById("setupPanel").classList.add("hidden");
+    document.getElementById("gameWorkspace").classList.remove("hidden");
+    renderGameHud();
+    beginPlayerTurn(0);
+    syncBaronReaction("think", "パズル出題", `「${p.title}。担当の${assignedRival.name}が局面を見つめているぞ。」`, true);
+    setPuzzleAssistText(`💡 ヒント：${p.hint}`);
+  }
+
+  function renderGuideStep() {
+    const step = GUIDE_STEPS[guideIndex];
+    document.getElementById("guideStepNum").textContent = `STEP ${guideIndex + 1} / ${GUIDE_STEPS.length}`;
+    document.getElementById("guideHeading").textContent = step.heading;
+    document.getElementById("guideBody").textContent = step.body;
+    document.getElementById("guidePrevBtn").disabled = guideIndex === 0;
+    document.getElementById("guideNextBtn").textContent = guideIndex === GUIDE_STEPS.length - 1 ? "始める" : "次へ";
+
+    const emo = guideIndex === 1 ? "angry" : guideIndex === 2 ? "happy" : "idle";
+    drawCoarseBaronPortrait(document.getElementById("guidePortraitCanvas"), RIVALS[guideIndex % RIVALS.length], emo);
+
+    document.getElementById("guideDots").innerHTML = GUIDE_STEPS.map((_, i) =>
+      `<span class="h-2 rounded-full transition-all ${i === guideIndex ? "w-5 bg-amber-300" : "w-2 bg-emerald-700"}"></span>`
+    ).join("");
+  }
+
+  function openGuide() {
+    guideIndex = 0;
+    renderGuideStep();
+    const gm = document.getElementById("guideModal");
+    gm.classList.remove("hidden");
+    gm.classList.add("flex");
+  }
+
+  function closeGuide() {
+    const gm = document.getElementById("guideModal");
+    gm.classList.add("hidden");
+    gm.classList.remove("flex");
+  }
+
+  function openResetModal() {
+    resetConfirmStep = 1;
+    document.getElementById("resetStepBanner").textContent =
+      "第1確認：戦績・チップ（初期20💎に戻ります）・実績・全50ミッション・旅路・解放アイテムが初期化されます。";
+    document.getElementById("resetConfirmBtn").textContent = "最終確認へ進む";
+    const rm = document.getElementById("resetModal");
+    rm.classList.remove("hidden");
+    rm.classList.add("flex");
+  }
+
+  function closeResetModal() {
+    resetConfirmStep = 1;
+    const rm = document.getElementById("resetModal");
+    rm.classList.add("hidden");
+    rm.classList.remove("flex");
+  }
+
+  function executeFullReset() {
+    const keepSound = saveData.soundOn;
+    const keepBgm = saveData.bgmOn;
+    saveData = defaultSave();
+    saveData.soundOn = keepSound;
+    saveData.bgmOn = keepBgm;
+    shopKeeperMood = "idle";
+    shopTalkIndex = 0;
+    shopKeeperSpeech = SHOPKEEPER_LINES[0];
+    persistSave();
+    applyThemeVisuals();
+    updateHeaderStats();
+    closeResetModal();
+
+    if (phase !== "setup") {
+      resetTableAnimations();
+      setPuzzleAssistText("");
+      phase = "setup";
+      document.getElementById("gameWorkspace").classList.add("hidden");
+      document.getElementById("setupPanel").classList.remove("hidden");
+    }
+
+    if (currentSubModalKind) {
+      openSubModal(currentSubModalKind);
+    }
+    showToast("🔄 セーブデータを初期状態にリセットしました。");
+  }
+
+  function closeSubModal() {
+    currentSubModalKind = null;
+    const m = document.getElementById("subModal");
+    m.classList.add("hidden");
+    m.classList.remove("flex");
+  }
+
+  function openSubModal(kind) {
+    currentSubModalKind = kind;
+    const m = document.getElementById("subModal");
+    const titleEl = document.getElementById("subTitle");
+    const descEl = document.getElementById("subDesc");
+    const bodyEl = document.getElementById("subBody");
+    bodyEl.innerHTML = "";
+
+    if (kind === "adventure") {
+      titleEl.textContent = `アドベンチャーモード｜エメラルド街道（${saveData.adventureCleared.length}/${ADVENTURE_CHAPTERS.length}章クリア）`;
+      descEl.textContent = "5つの舞台を巡りながら男爵たちと勝負する物語旅路モードです。";
+
+      const progressBar = document.createElement("div");
+      progressBar.className = "rounded-xl bg-black/35 border border-amber-400/35 p-3";
+      const advPct = Math.round((saveData.adventureCleared.length / ADVENTURE_CHAPTERS.length) * 100);
+      progressBar.innerHTML = `
+        <div class="flex items-center justify-between text-xs font-bold text-amber-200 mb-1.5">
+          <span>街道踏破率</span>
+          <span class="tabular-nums">${saveData.adventureCleared.length} / ${ADVENTURE_CHAPTERS.length} 章（${advPct}%）</span>
+        </div>
+        <div class="h-2 rounded-full bg-black/50 overflow-hidden">
+          <div class="h-full bg-amber-300" style="width:${advPct}%"></div>
+        </div>
+      `;
+      bodyEl.appendChild(progressBar);
+
+      ADVENTURE_CHAPTERS.forEach((ch, idx) => {
+        const rival = RIVALS.find((r) => r.id === ch.rivalId) || RIVALS[0];
+        const cleared = saveData.adventureCleared.includes(ch.chapter);
+        const unlocked = idx === 0 || saveData.adventureCleared.includes(ADVENTURE_CHAPTERS[idx - 1].chapter);
+
+        const card = document.createElement("div");
+        card.className = `rounded-xl border p-3.5 space-y-2 ${
+          cleared
+            ? "bg-emerald-900/55 border-amber-400/60"
+            : unlocked
+            ? "bg-black/35 border-amber-300/60"
+            : "bg-black/20 border-amber-400/15 opacity-70"
+        }`;
+
+        const topRow = document.createElement("div");
+        topRow.className = "flex items-start justify-between gap-3";
+
+        const leftInfo = document.createElement("div");
+        leftInfo.className = "flex items-start gap-2.5 min-w-0";
+
+        const cvs = document.createElement("canvas");
+        cvs.width = 16;
+        cvs.height = 16;
+        cvs.className = "pixel-art w-12 h-12 rounded-lg border border-amber-400/60 bg-emerald-950 shrink-0";
+        drawCoarseBaronPortrait(cvs, rival, cleared ? "sad" : "idle");
+
+        const textWrap = document.createElement("div");
+        textWrap.className = "min-w-0";
+        textWrap.innerHTML = `
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-xs sm:text-sm font-extrabold text-amber-200">${cleared ? "✅ " : ""}${ch.title}</span>
+            <span class="rounded-full bg-black/40 border border-amber-400/30 px-2 py-0.5 text-[10px] font-bold text-emerald-200">${ch.place}</span>
+          </div>
+          <p class="text-xs text-stone-200 leading-relaxed mt-1">${ch.story}</p>
+          <div class="text-[11px] text-amber-200/90 mt-1">相手：<strong>${rival.name}</strong>（${ch.diff.toUpperCase()}）｜初期所持 ${ch.initStock}個｜初期捨て山 ${ch.startPile}個｜突破報酬 +${ch.rewardChips}💎</div>
+          <div class="text-[11px] text-stone-300 mt-0.5">作戦メモ：${ch.briefing}</div>
+        `;
+
+        leftInfo.appendChild(cvs);
+        leftInfo.appendChild(textWrap);
+
+        const playBtn = document.createElement("button");
+        playBtn.type = "button";
+        playBtn.className = `${unlocked ? "gold-btn" : "jade-btn"} rounded-xl px-3.5 py-2 text-xs font-extrabold shrink-0`;
+        playBtn.textContent = !unlocked ? "🔒 前章クリア" : cleared ? "再挑戦" : "出発する";
+        playBtn.disabled = !unlocked;
+        playBtn.addEventListener("click", () => {
+          sfx("click");
+          startAdventureChapter(idx);
+        });
+
+        topRow.appendChild(leftInfo);
+        topRow.appendChild(playBtn);
+        card.appendChild(topRow);
+        bodyEl.appendChild(card);
+      });
+    } else if (kind === "missions") {
+      const claimableTotal = getClaimableMissionCount();
+      titleEl.textContent = `ミッション一覧（全${MISSIONS.length}個｜受取済 ${saveData.claimedMissions.length}/${MISSIONS.length}）`;
+      descEl.textContent = `達成したミッションからエメラルドチップを受け取れます（現在受取可能：${claimableTotal}件）。`;
+
+      const filterBar = document.createElement("div");
+      filterBar.className = "flex flex-wrap gap-1.5 sticky top-0 z-10 py-1 bg-emerald-950/95";
+      const tabs = [
+        { key: "all", label: `すべて (${MISSIONS.length})` },
+        { key: "claimable", label: `受取可能 (${claimableTotal})` },
+        { key: "unclaimed", label: "未達成" },
+        { key: "claimed", label: `受取済 (${saveData.claimedMissions.length})` }
+      ];
+      tabs.forEach((t) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = `${missionFilter === t.key ? "gold-btn" : "jade-btn"} rounded-lg px-2.5 py-1 text-xs font-bold`;
+        b.textContent = t.label;
+        b.addEventListener("click", () => {
+          sfx("click");
+          missionFilter = t.key;
+          openSubModal("missions");
+        });
+        filterBar.appendChild(b);
+      });
+      bodyEl.appendChild(filterBar);
+
+      const filtered = MISSIONS.filter((item) => {
+        const claimed = saveData.claimedMissions.includes(item.id);
+        const cur = Math.min(item.target, getMissionMetricValue(item.metricKey));
+        const done = cur >= item.target;
+        if (missionFilter === "claimable") return done && !claimed;
+        if (missionFilter === "unclaimed") return !done && !claimed;
+        if (missionFilter === "claimed") return claimed;
+        return true;
+      });
+
+      if (!filtered.length) {
+        const empty = document.createElement("div");
+        empty.className = "rounded-xl bg-black/25 border border-amber-400/20 p-4 text-center text-xs text-stone-300";
+        empty.textContent = "該当するミッションはありません。";
+        bodyEl.appendChild(empty);
+      } else {
+        filtered.forEach((item) => {
+          const claimed = saveData.claimedMissions.includes(item.id);
+          const rawVal = getMissionMetricValue(item.metricKey);
+          const cur = Math.min(item.target, rawVal);
+          const done = rawVal >= item.target;
+          const pct = Math.min(100, Math.round((cur / item.target) * 100));
+
+          const row = document.createElement("div");
+          row.className = `rounded-xl border p-3 flex items-center justify-between gap-3 ${
+            claimed
+              ? "bg-black/25 border-amber-400/15 opacity-75"
+              : done
+              ? "bg-emerald-900/65 border-amber-300"
+              : "bg-black/30 border-amber-400/25"
+          }`;
+
+          const left = document.createElement("div");
+          left.className = "min-w-0 flex-1";
+          left.innerHTML = `
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs sm:text-sm font-bold text-amber-200">${item.title}</span>
+              <span class="text-[11px] font-bold text-amber-300">+${item.reward} 💎</span>
+            </div>
+            <div class="text-xs text-stone-300 mt-0.5">${item.desc}</div>
+            <div class="mt-1.5 flex items-center gap-2">
+              <div class="h-1.5 flex-1 rounded-full bg-black/50 overflow-hidden">
+                <div class="h-full bg-amber-300" style="width:${pct}%"></div>
+              </div>
+              <span class="text-[11px] text-stone-200 tabular-nums shrink-0">${cur} / ${item.target}</span>
+            </div>
+          `;
+
+          const actBtn = document.createElement("button");
+          actBtn.type = "button";
+          actBtn.className = "rounded-xl px-3 py-2 text-xs font-extrabold shrink-0 ";
+          if (claimed) {
+            actBtn.className += "jade-btn";
+            actBtn.textContent = "受取済";
+            actBtn.disabled = true;
+          } else if (done) {
+            actBtn.className += "gold-btn";
+            actBtn.textContent = `受取 +${item.reward}💎`;
+            actBtn.addEventListener("click", () => {
+              sfx("win");
+              saveData.claimedMissions.push(item.id);
+              saveData.chips += item.reward;
+              persistSave();
+              checkAndUnlockAchievements();
+              persistSave();
+              updateHeaderStats();
+              showToast(`📜 ミッション達成「${item.title}」！ +${item.reward} 💎`);
+              openSubModal("missions");
+            });
+          } else {
+            actBtn.className += "jade-btn";
+            actBtn.textContent = "進行中";
+            actBtn.disabled = true;
+          }
+
+          row.appendChild(left);
+          row.appendChild(actBtn);
+          bodyEl.appendChild(row);
+        });
+      }
+    } else if (kind === "daily") {
+      const d = getDailyConfig();
+      const cleared = saveData.dailyClearedDate === d.key;
+      titleEl.textContent = `デイリー挑戦（${d.key}）`;
+      descEl.textContent = "日替わりの初期条件（各自16個スタート）で男爵に挑みましょう。";
+      const box = document.createElement("div");
+      box.className = "rounded-xl bg-black/35 border border-amber-400/45 p-4 space-y-2.5";
+      box.innerHTML = `
+        <div class="text-sm font-extrabold text-amber-200">本日の対戦相手：${d.rival.name}（${d.rival.roleTag}）</div>
+        <div class="text-xs text-stone-200">初期条件：各自16個スタート ／ 初期捨て山 <strong>${d.startPile}個</strong></div>
+        <div class="text-xs ${cleared ? "text-emerald-300 font-bold" : "text-amber-200"}">${cleared ? "✅ 本日のデイリー挑戦はクリア済み！" : "🎯 未クリア（勝利でチップ獲得）"}</div>
+      `;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "gold-btn rounded-xl px-5 py-2.5 text-sm font-extrabold";
+      btn.textContent = "デイリー挑戦を開始";
+      btn.addEventListener("click", () => {
+        sfx("click");
+        closeSubModal();
+        startNewMatch({ mode: "daily", rivalId: d.rival.id, diff: d.diff, startPile: d.startPile });
+      });
+      box.appendChild(btn);
+      bodyEl.appendChild(box);
+    } else if (kind === "puzzle") {
+      titleEl.textContent = `詰め32個パズル（${saveData.solvedPuzzles.length} / ${PUZZLES.length} 問クリア）`;
+      descEl.textContent = "担当男爵とともに局面を読み解き、有力な提出数を選びましょう。";
+      const grid = document.createElement("div");
+      grid.className = "grid grid-cols-1 sm:grid-cols-2 gap-2";
+      PUZZLES.forEach((p, idx) => {
+        const done = saveData.solvedPuzzles.includes(idx);
+        const assignedRival = RIVALS[idx % RIVALS.length];
+        const item = document.createElement("div");
+        item.className = "rounded-xl bg-black/30 border border-amber-400/25 p-3 flex items-center justify-between gap-2";
+
+        const left = document.createElement("div");
+        left.className = "flex items-center gap-2.5 min-w-0";
+
+        const pCvs = document.createElement("canvas");
+        pCvs.width = 16;
+        pCvs.height = 16;
+        pCvs.className = "pixel-art w-10 h-10 rounded-lg border border-amber-400/55 bg-emerald-950 shrink-0";
+        drawCoarseBaronPortrait(pCvs, assignedRival, done ? "sad" : "think");
+
+        const info = document.createElement("div");
+        info.className = "min-w-0";
+        info.innerHTML = `
+          <div class="text-xs sm:text-sm font-bold text-amber-200 truncate">${done ? "✅ " : ""}${p.title}</div>
+          <div class="text-[11px] text-stone-300 truncate">担当：${assignedRival.name}｜A:${p.stockA} / B:${p.stockB} / 山:${p.pile}（最低${minSubmission(p.pile)}）</div>
+        `;
+
+        left.appendChild(pCvs);
+        left.appendChild(info);
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "gold-btn rounded-lg px-3 py-1.5 text-xs font-extrabold shrink-0";
+        btn.textContent = "挑戦";
+        btn.addEventListener("click", () => {
+          sfx("click");
+          startPuzzleMatch(idx);
+        });
+
+        item.appendChild(left);
+        item.appendChild(btn);
+        grid.appendChild(item);
+      });
+      bodyEl.appendChild(grid);
+    } else if (kind === "ach") {
+      const pct = Math.round((saveData.achievements.length / ACHIEVEMENTS.length) * 100);
+      titleEl.textContent = `高難度実績一覧（達成率 ${pct}%）`;
+      descEl.textContent = "厳しい条件を乗り越えて実績とエメラルドチップを獲得しましょう。";
+      ACHIEVEMENTS.forEach((a) => {
+        const unlocked = saveData.achievements.includes(a.id);
+        const row = document.createElement("div");
+        row.className = `rounded-xl border p-3 flex items-center justify-between gap-2 ${
+          unlocked ? "bg-emerald-900/55 border-amber-400/60" : "bg-black/25 border-amber-400/15 opacity-80"
+        }`;
+        row.innerHTML = `
+          <div>
+            <div class="text-xs sm:text-sm font-bold ${unlocked ? "text-amber-300" : "text-stone-200"}">${unlocked ? "🏆 " : "🔒 "}${a.title}</div>
+            <div class="text-xs text-stone-300 mt-0.5">${unlocked ? a.desc : `条件：${a.hint}`}</div>
+          </div>
+          <span class="rounded-full bg-black/35 px-2.5 py-1 text-xs font-bold text-amber-200 shrink-0">+${a.reward} 💎</span>
+        `;
+        bodyEl.appendChild(row);
+      });
+    } else if (kind === "shop") {
+      titleEl.textContent = `チップ交換所カウンター（所持：${saveData.chips} 💎）`;
+      descEl.textContent = "小太りの店主が営むカウンターです。勝利・達成で増え、敗北すると減少します。";
+
+      const counterWrap = document.createElement("div");
+      counterWrap.className = "shopkeeper-counter p-3.5 space-y-2.5";
+
+      const topCenterBox = document.createElement("div");
+      topCenterBox.className = "flex flex-col items-center justify-center text-center";
+
+      const keeperCanvas = document.createElement("canvas");
+      keeperCanvas.width = 16;
+      keeperCanvas.height = 16;
+      keeperCanvas.className = "pixel-art w-20 h-20 rounded-xl border-2 border-amber-300/80 bg-emerald-950";
+      drawChubbyShopkeeperCanvas(keeperCanvas, shopKeeperMood);
+
+      const shopMetaRow = document.createElement("div");
+      shopMetaRow.className = "mt-1.5 flex items-center justify-center gap-2 flex-wrap";
+      shopMetaRow.innerHTML = `
+        <span class="text-xs font-extrabold text-amber-300 whitespace-nowrap">小太りの店主（カウンター番）</span>
+        <span class="rounded-full bg-black/40 border border-amber-400/35 px-2.5 py-0.5 text-xs font-extrabold text-amber-200 tabular-nums whitespace-nowrap">手持ち ${saveData.chips} 💎</span>
+      `;
+
+      const woodRail = document.createElement("div");
+      woodRail.className = "counter-wood-rail w-full mt-2";
+
+      topCenterBox.appendChild(keeperCanvas);
+      topCenterBox.appendChild(shopMetaRow);
+      topCenterBox.appendChild(woodRail);
+
+      const belowCounterBox = document.createElement("div");
+      belowCounterBox.className = "rounded-xl bg-black/35 border border-amber-400/30 px-3.5 py-2.5 space-y-2";
+
+      const speechText = document.createElement("p");
+      speechText.className = "text-xs sm:text-sm text-stone-100 leading-relaxed";
+      speechText.textContent = shopKeeperSpeech;
+
+      const talkBtn = document.createElement("button");
+      talkBtn.type = "button";
+      talkBtn.className = "jade-btn rounded-xl px-3.5 py-2 text-xs font-bold whitespace-nowrap";
+      talkBtn.textContent = "話しかける";
+      talkBtn.addEventListener("click", () => {
+        sfx("click");
+        shopTalkIndex = (shopTalkIndex + 1) % SHOPKEEPER_LINES.length;
+        shopKeeperMood = "idle";
+        shopKeeperSpeech = SHOPKEEPER_LINES[shopTalkIndex];
+        openSubModal("shop");
+      });
+
+      belowCounterBox.appendChild(speechText);
+      belowCounterBox.appendChild(talkBtn);
+
+      counterWrap.appendChild(topCenterBox);
+      counterWrap.appendChild(belowCounterBox);
+      bodyEl.appendChild(counterWrap);
+
+      SHOP_ITEMS.forEach((item) => {
+        const owned = saveData.unlockedShop.includes(item.id);
+        const equipped =
+          (item.kind === "title" && saveData.equippedTitle === item.label) ||
+          (item.kind === "theme" && saveData.theme === item.themeKey) ||
+          (item.kind === "blocks" && saveData.blocksStyle === item.blockKey);
+
+        const row = document.createElement("div");
+        row.className = "rounded-xl bg-black/30 border border-amber-400/25 p-3 flex items-center justify-between gap-3";
+        row.innerHTML = `
+          <div>
+            <div class="text-xs sm:text-sm font-bold text-amber-200">${item.label}</div>
+            <div class="text-xs text-stone-300 mt-0.5">${item.desc}</div>
+          </div>
+        `;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "rounded-xl px-3 py-2 text-xs font-extrabold shrink-0 ";
+
+        if (equipped) {
+          btn.className += "jade-btn";
+          btn.textContent = "装備中";
+          btn.disabled = true;
+        } else if (owned) {
+          btn.className += "gold-btn";
+          btn.textContent = item.kind === "quote" ? "解放済み" : "装備する";
+          btn.disabled = item.kind === "quote";
+          btn.addEventListener("click", () => {
+            sfx("click");
+            if (item.kind === "title") saveData.equippedTitle = item.label;
+            else if (item.kind === "theme") {
+              saveData.theme = item.themeKey;
+              applyThemeVisuals();
+            } else if (item.kind === "blocks") {
+              saveData.blocksStyle = item.blockKey;
+              applyThemeVisuals();
+            }
+            shopKeeperMood = "happy";
+            shopKeeperSpeech = `「おっと！ 『${item.label}』を身に着けるんだね。よく似合ってるよ！」`;
+            persistSave();
+            updateHeaderStats();
+            openSubModal("shop");
+          });
+        } else {
+          btn.className += "gold-btn";
+          btn.textContent = `${item.cost} 💎 解放`;
+          btn.disabled = saveData.chips < item.cost;
+          btn.addEventListener("click", () => {
+            if (saveData.chips < item.cost) {
+              shopKeeperMood = "sorry";
+              shopKeeperSpeech = `「すまないね、チップが足りていないようだ。あと ${item.cost - saveData.chips} 💎必要だよ。」`;
+              openSubModal("shop");
+              return;
+            }
+            sfx("win");
+            saveData.chips -= item.cost;
+            saveData.unlockedShop.push(item.id);
+            if (item.kind === "title") saveData.equippedTitle = item.label;
+            else if (item.kind === "theme") {
+              saveData.theme = item.themeKey;
+              applyThemeVisuals();
+            } else if (item.kind === "blocks") {
+              saveData.blocksStyle = item.blockKey;
+              applyThemeVisuals();
+            }
+            shopKeeperMood = "happy";
+            shopKeeperSpeech = `「毎度あり！ 『${item.label}』をお渡ししたよ。エメラルドの卓で存分に活かしてくれ！」`;
+            persistSave();
+            checkAndUnlockAchievements();
+            persistSave();
+            updateHeaderStats();
+            showToast(`「${item.label}」を解放しました！`);
+            openSubModal("shop");
+          });
+        }
+
+        row.appendChild(btn);
+        bodyEl.appendChild(row);
+      });
+    }
+
+    m.classList.remove("hidden");
+    m.classList.add("flex");
+  }
+
+  function safeBind(id, eventName, handler) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener(eventName, (e) => {
+      try {
+        handler(e);
+      } catch (err) {
+        console.error(err);
+      }
+    });
+  }
+
+  function bindAllEvents() {
+    document.querySelectorAll(".mode-choice").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        try {
+          sfx("click");
+          selectedMode = btn.dataset.mode || "cpu";
+          document.querySelectorAll(".mode-choice").forEach((b) => {
+            const active = b.dataset.mode === selectedMode;
+            b.classList.toggle("gold-btn", active);
+            b.classList.toggle("jade-btn", !active);
+          });
+          const showRival = selectedMode === "cpu" || selectedMode === "survival";
+          document.getElementById("rivalSelectBlock").classList.toggle("hidden", !showRival);
+          document.getElementById("diffSelectBlock").classList.toggle("hidden", selectedMode === "human" || selectedMode === "boss");
+
+          const notes = {
+            cpu: "選んだ男爵と勝負。敗北するとエメラルドチップが減少します。",
+            human: "同じ端末で画面を隠して交代入力し、2人で読み合いを楽しめます。",
+            survival: "連勝を重ねるサバイバル戦。勝ち進むほど手ごわい男爵が登場します。",
+            boss: "珈琲男爵・貴族夫人男爵・大富豪男爵・賢者男爵の4人と連続対戦します！"
+          };
+          document.getElementById("setupBannerNote").textContent = notes[selectedMode] || "";
+        } catch (err) {
+          console.error(err);
+        }
+      });
+    });
+
+    document.querySelectorAll(".diff-choice").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        try {
+          sfx("click");
+          selectedDiff = btn.dataset.diff || "normal";
+          document.querySelectorAll(".diff-choice").forEach((b) => {
+            const active = b.dataset.diff === selectedDiff;
+            b.classList.toggle("gold-btn", active);
+            b.classList.toggle("jade-btn", !active);
+          });
+          const notes = {
+            easy: "初級：可能な提出数から気まぐれに選びます。",
+            normal: "中級：最低提出数を中心に、時折大きめの数も選びます。",
+            hard: "上級：相手の取り得る手や危険度を分析して有力手を選びます。"
+          };
+          document.getElementById("diffDescText").textContent = notes[selectedDiff] || "";
+        } catch (err) {
+          console.error(err);
+        }
+      });
+    });
+
+    safeBind("rulePresetSelect", "change", () => {
+      sfx("click");
+      updatePresetDescription();
+    });
+
+    safeBind("startMatchBtn", "click", () => {
+      ensureAudio();
+      startBgm();
+      sfx("click");
+      startNewMatch({ mode: selectedMode, rivalId: selectedRivalId, diff: selectedDiff });
+    });
+
+    safeBind("pieceSlider", "input", refreshChoiceControls);
+    safeBind("minusPieceBtn", "click", () => {
+      sfx("click");
+      const s = document.getElementById("pieceSlider");
+      s.value = String(Math.max(Number(s.min), Number(s.value) - 1));
+      refreshChoiceControls();
+    });
+    safeBind("plusPieceBtn", "click", () => {
+      sfx("click");
+      const s = document.getElementById("pieceSlider");
+      s.value = String(Math.min(Number(s.max), Number(s.value) + 1));
+      refreshChoiceControls();
+    });
+    safeBind("pickMinBtn", "click", () => {
+      sfx("click");
+      const s = document.getElementById("pieceSlider");
+      s.value = s.min;
+      refreshChoiceControls();
+    });
+    safeBind("pickHalfBtn", "click", () => {
+      sfx("click");
+      const s = document.getElementById("pieceSlider");
+      s.value = String(Math.round((Number(s.min) + Number(s.max)) / 2));
+      refreshChoiceControls();
+    });
+    safeBind("pickMaxBtn", "click", () => {
+      sfx("click");
+      const s = document.getElementById("pieceSlider");
+      s.value = s.max;
+      refreshChoiceControls();
+    });
+
+    safeBind("confirmSubmitBtn", "click", () => {
+      if (!match || phase !== "choice") return;
+      sfx("click");
+      const chosen = Number(document.getElementById("pieceSlider").value);
+      pendingSubs[activePlayer] = chosen;
+
+      if (match.mode === "puzzle") {
+        const p = PUZZLES[match.puzzleIndex] || PUZZLES[0];
+        const ok = chosen >= p.minOpt && chosen <= p.maxOpt;
+        if (ok && !saveData.solvedPuzzles.includes(match.puzzleIndex) && !match.isPractice) {
+          saveData.solvedPuzzles.push(match.puzzleIndex);
+          saveData.chips += 12;
+          persistSave();
+          checkAndUnlockAchievements();
+          persistSave();
+          updateHeaderStats();
+          showToast(`🧩 ${p.title} クリア！ +12 💎`);
+        }
+        pendingSubs[1] = chooseBaronMove(match, "normal", match.threshold);
+        openReveal();
+        syncBaronReaction(ok ? "happy" : "idle", ok ? "見事・解説" : "解説", `「${p.explain}」`, true);
+        setPuzzleAssistText(`📘 解説：${p.explain}`);
+        return;
+      }
+
+      if (match.mode === "human") {
+        if (activePlayer === 0) {
+          document.getElementById("passTitleText").textContent = "画面を隠してプレイヤーBに交代してください";
+          setPhase("pass");
+        } else {
+          openReveal();
+        }
+      } else {
+        beginBaronThinking();
+      }
+    });
+
+    safeBind("passContinueBtn", "click", () => {
+      sfx("click");
+      beginPlayerTurn(1);
+    });
+
+    safeBind("skipThinkBtn", "click", () => {
+      sfx("click");
+      openReveal();
+    });
+
+    safeBind("processTurnBtn", "click", () => {
+      sfx("click");
+      settleTurn();
+    });
+
+    safeBind("rematchBtn", "click", () => {
+      sfx("click");
+      if (!match) return;
+      if (match.mode === "puzzle") {
+        startPuzzleMatch((match.puzzleIndex + 1) % PUZZLES.length);
+        return;
+      }
+      const headline = document.getElementById("endHeadline").textContent || "";
+      const won = headline.includes("勝利");
+      if (match.mode === "adventure" && won && match.adventureIndex < ADVENTURE_CHAPTERS.length - 1) {
+        startAdventureChapter(match.adventureIndex + 1);
+      } else if (match.mode === "adventure") {
+        startAdventureChapter(match.adventureIndex);
+      } else if (match.mode === "boss" && won && match.bossIndex < RIVALS.length - 1) {
+        startNewMatch({ mode: "boss", bossIndex: match.bossIndex + 1 });
+      } else if (match.mode === "survival" && won) {
+        startNewMatch({ mode: "survival", rivalId: match.rivalId, diff: match.diff, survivalWins: match.survivalWins });
+      } else {
+        startNewMatch({ mode: match.mode, rivalId: match.rivalId, diff: match.diff, bossIndex: 0, survivalWins: 0 });
+      }
+    });
+
+    safeBind("copySummaryBtn", "click", () => {
+      sfx("click");
+      if (!lastSummary) return;
+      let copied = false;
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = lastSummary;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        copied = document.execCommand("copy");
+        document.body.removeChild(ta);
+      } catch (_) {}
+      showToast(copied ? "📋 結果テキストをコピーしました！" : "コピーできませんでした。");
+    });
+
+    safeBind("returnSetupBtn", "click", () => {
+      sfx("click");
+      resetTableAnimations();
+      setPuzzleAssistText("");
+      phase = "setup";
+      document.getElementById("gameWorkspace").classList.add("hidden");
+      document.getElementById("setupPanel").classList.remove("hidden");
+      updateHeaderStats();
+    });
+
+    safeBind("headerResetBtn", "click", () => {
+      sfx("click");
+      openResetModal();
+    });
+    safeBind("setupResetBtn", "click", () => {
+      sfx("click");
+      openResetModal();
+    });
+    safeBind("resetCancelBtn", "click", () => {
+      sfx("click");
+      closeResetModal();
+    });
+    safeBind("resetConfirmBtn", "click", () => {
+      sfx("click");
+      if (resetConfirmStep === 1) {
+        resetConfirmStep = 2;
+        document.getElementById("resetStepBanner").textContent =
+          "第2確認（最終）：本当にすべてのデータを削除して初期化しますか？";
+        document.getElementById("resetConfirmBtn").textContent = "完全に初期化する";
+      } else {
+        executeFullReset();
+      }
+    });
+
+    safeBind("guideAliasBtn", "click", () => {
+      ensureAudio();
+      sfx("click");
+      openGuide();
+    });
+    safeBind("guidePrevBtn", "click", () => {
+      sfx("click");
+      if (guideIndex > 0) {
+        guideIndex--;
+        renderGuideStep();
+      }
+    });
+    safeBind("guideNextBtn", "click", () => {
+      ensureAudio();
+      startBgm();
+      sfx("click");
+      if (guideIndex < GUIDE_STEPS.length - 1) {
+        guideIndex++;
+        renderGuideStep();
+      } else {
+        closeGuide();
+      }
+    });
+    safeBind("guideCloseBtn", "click", () => {
+      sfx("click");
+      closeGuide();
+    });
+
+    safeBind("adventureBtn", "click", () => {
+      sfx("click");
+      openSubModal("adventure");
+    });
+    safeBind("missionBtn", "click", () => {
+      sfx("click");
+      openSubModal("missions");
+    });
+    safeBind("dailyBtn", "click", () => {
+      sfx("click");
+      openSubModal("daily");
+    });
+    safeBind("puzzleBtn", "click", () => {
+      sfx("click");
+      openSubModal("puzzle");
+    });
+    safeBind("achBtn", "click", () => {
+      sfx("click");
+      openSubModal("ach");
+    });
+    safeBind("shopBtn", "click", () => {
+      sfx("click");
+      shopKeeperMood = "idle";
+      shopTalkIndex = 0;
+      shopKeeperSpeech = SHOPKEEPER_LINES[0];
+      openSubModal("shop");
+    });
+    safeBind("subCloseBtn", "click", () => {
+      sfx("click");
+      closeSubModal();
+    });
+
+    safeBind("sfxToggleBtn", "click", () => {
+      saveData.soundOn = !saveData.soundOn;
+      if (saveData.soundOn) {
+        ensureAudio();
+        sfx("click");
+      }
+      persistSave();
+      updateHeaderStats();
+    });
+
+    safeBind("bgmToggleBtn", "click", () => {
+      saveData.bgmOn = !saveData.bgmOn;
+      if (saveData.bgmOn) {
+        ensureAudio();
+        startBgm();
+        sfx("click");
+      } else {
+        stopBgm();
+      }
+      persistSave();
+      updateHeaderStats();
+    });
+
+    window.addEventListener("keydown", (e) => {
+      try {
+        const resetModal = document.getElementById("resetModal");
+        if (resetModal && !resetModal.classList.contains("hidden")) {
+          if (e.key === "Escape") closeResetModal();
+          return;
+        }
+
+        const guideModal = document.getElementById("guideModal");
+        if (guideModal && !guideModal.classList.contains("hidden")) {
+          if (e.key === "Escape") closeGuide();
+          else if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            document.getElementById("guideNextBtn").click();
+          }
+          return;
+        }
+
+        const sub = document.getElementById("subModal");
+        if (sub && !sub.classList.contains("hidden")) {
+          if (e.key === "Escape") closeSubModal();
+          return;
+        }
+
+        if (phase === "choice") {
+          const slider = document.getElementById("pieceSlider");
+          const minV = Number(slider.min);
+          const maxV = Number(slider.max);
+          if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            slider.value = String(Math.max(minV, Number(slider.value) - 1));
+            refreshChoiceControls();
+            sfx("click");
+          } else if (e.key === "ArrowRight") {
+            e.preventDefault();
+            slider.value = String(Math.min(maxV, Number(slider.value) + 1));
+            refreshChoiceControls();
+            sfx("click");
+          } else if (/^[0-9]$/.test(e.key)) {
+            e.preventDefault();
+            const target = e.key === "0" ? 10 : Number(e.key);
+            if (target >= minV && target <= maxV) {
+              slider.value = String(target);
+              refreshChoiceControls();
+              sfx("click");
+            }
+          } else if (e.key === "Enter") {
+            e.preventDefault();
+            document.getElementById("confirmSubmitBtn").click();
+          }
+        } else if (phase === "pass" && (e.key === "Enter" || e.key === " ")) {
+          e.preventDefault();
+          document.getElementById("passContinueBtn").click();
+        } else if (phase === "reveal" && (e.key === "Enter" || e.key === " ")) {
+          e.preventDefault();
+          document.getElementById("processTurnBtn").click();
+        }
+      } catch (err) {
+        console.error(err);
+      }
+    });
+  }
+
+  function initApp() {
+    applyThemeVisuals();
+    renderRivalSelector();
+    updatePresetDescription();
+    updateHeaderStats();
+    renderGuideStep();
+    bindAllEvents();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initApp);
+  } else {
+    initApp();
+  }
+})();
+</script>
+</body>
+</html>
